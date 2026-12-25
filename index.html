@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nursing and Midwifery Examination Results Resolution Platform</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src https://vmoxzwipxmqkeukahnms.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; media-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#17262b;--mute:#5d7077;--pri:#0f766e;--line:#d5dfdd;--ok:#127a3e;--bad:#b3261e;--warn:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1819;--card:#16262a;--ink:#e6f0ef;--mute:#9bb3b0;--pri:#4fd1c5;--line:#29403f;--ok:#4cc27f;--bad:#ff8a80;--warn:#f0c060}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--pri);color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+main{max-width:720px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font-size:1rem;cursor:pointer}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+small{color:var(--mute)}
+input,select,textarea{width:100%;padding:10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;padding:0 12px 12px}
+legend{font-weight:700;padding:0 6px;color:var(--pri)}
+.go{width:100%;margin-top:18px;padding:12px;border:0;border-radius:8px;background:var(--pri);color:#fff;font-size:1.05rem;font-weight:600;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.msg{padding:12px;border-radius:8px;margin:12px 0;border:1px solid}
+.msg.ok{color:var(--ok);border-color:var(--ok)}.msg.bad{color:var(--bad);border-color:var(--bad)}.msg.warn{color:var(--warn);border-color:var(--warn)}
+.ref{font:700 1.5rem ui-monospace,monospace;letter-spacing:1px;margin:8px 0;word-break:break-all}
+.sec{background:transparent;border:1px solid var(--pri);color:var(--pri);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.95rem}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:16px}
+
+nav{background:var(--pri);color:#fff;display:flex;flex-wrap:wrap;gap:6px;padding:10px;align-items:center}
+nav b{margin-right:auto}nav button{background:rgba(255,255,255,.15);color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+nav button.on{background:#fff;color:#0f766e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{text-align:center}.stat b{display:block;font-size:1.8rem;color:var(--pri)}
+input,select,textarea,button.b{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+button.b{background:var(--pri);color:#fff;border:0;cursor:pointer}button.b.g{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.f>*{flex:1 1 130px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}tr.gh td{background:var(--bg);font-weight:700;color:var(--pri)}tr.r{cursor:pointer}tr.r:hover{background:var(--bg)}
+.amsg{padding:8px;border:1px solid var(--bad);color:var(--bad);border-radius:6px;margin:8px 0}.amsg.ok{border-color:var(--ok);color:var(--ok)}
+.arow{display:flex;gap:8px;align-items:center;margin:6px 0}.arow input[type=text]{flex:1}.off{opacity:.55}
+#login{max-width:340px;margin:60px auto}#login input{width:100%;margin:6px 0}
+#ph{display:none}
+@media print{.batch{break-after:page}.batch:last-child{break-after:auto}.batch h3{margin:0 0 6px}nav,.noprint,#detail{display:none!important}#ph{display:block;margin-bottom:10px}body{background:#fff;color:#000}.card{border:0}}
+
+#app main{max-width:1100px}
+
+
+.tm{text-align:center}.tm .av{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;background:var(--line);color:var(--pri);font-size:2rem;font-weight:700}
+.tm strong{display:block}.tm small{display:block}
+header{padding:26px 16px}header h1{font-size:1.45rem;max-width:760px;margin:0 auto}header p{max-width:700px;margin:8px auto 0}
+header{background:linear-gradient(135deg,#0f766e,#0b4f4a)}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.cta{display:inline-block;margin:14px 6px 0;padding:10px 20px;border-radius:999px;background:#fff;color:#0f766e;font-weight:700;text-decoration:none;border:2px solid #fff}
+.cta.o{background:transparent;color:#fff}
+.tm em{display:block;color:var(--mute);font-size:.85rem;margin-top:6px}
+.tm .av{width:110px;height:110px}.steps .card{margin:0}.steps{margin-bottom:14px}
+.dot{width:12px;height:12px;border-radius:50%;border:0;background:var(--line);opacity:.5;margin-top:18px;padding:0;cursor:pointer}.dot:hover{opacity:1}
+.clist .ci{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}
+.ci label{display:flex;gap:10px;align-items:center;margin:0;font-weight:600}.ci input[type=checkbox]{width:auto}
+.ci .more{margin-top:8px}.ci .more select,.ci .more input{margin-top:6px}.ref div{font-size:1.1rem;margin:4px 0}
+.inportal #welcomeMsg,.inportal .cta,.inportal .eyebrow{display:none}.inportal header{padding:14px 16px}
+header{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(94,234,212,.35),transparent 42%),radial-gradient(circle at 10% 90%,rgba(20,184,166,.3),transparent 40%),linear-gradient(135deg,#04262d,#0f766e 62%,#0b4f4a)}
+header>*{position:relative;z-index:1}header .ecg{position:absolute;left:0;bottom:6px;width:100%;height:90px;opacity:.4;z-index:0}
+.ecg path{fill:none;stroke:#7ff5e0;stroke-width:3;stroke-dasharray:1600;stroke-dashoffset:1600;animation:ecg 4.5s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:0}}header h1{text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.arow{flex-wrap:wrap}
+
+/* ===== WHITE + GREEN + BLUE THEME WITH ANIMATIONS ===== */
+:root{--bg:#f4faf8;--card:#ffffff;--ink:#0d2b3e;--mute:#587186;--pri:#1565c0;--line:#d7e7e4;--ok:#15803d;--bad:#c62828;--warn:#9a6700;--grn:#16a34a;--blu:#1565c0;--sky:#0ea5e9}
+body{background:linear-gradient(180deg,#eef8f4 0,#ffffff 360px) fixed}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(24px) scale(1.08)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 0 16px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@keyframes ring{0%,100%{box-shadow:0 0 0 4px #fff,0 0 0 7px #16a34a}50%{box-shadow:0 0 0 4px #fff,0 0 0 9px #1565c0}}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}60%{transform:scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+header{background:linear-gradient(120deg,#0b5fb3,#0e8f8a 52%,#16a34a);background-size:220% 220%;animation:flow 14s ease infinite}
+header::before,header::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.13);z-index:0;animation:float 9s ease-in-out infinite}
+header::before{width:280px;height:280px;top:-110px;right:-70px}
+header::after{width:170px;height:170px;bottom:-70px;left:6%;animation-delay:-4s}
+header .ecg path{stroke:#ffffff}header .ecg{opacity:.45}
+.eyebrow,header h1,header p,.cta{animation:rise .8s both}
+header h1{animation-delay:.12s}header p{animation-delay:.26s}.cta{animation-delay:.4s,0s}.cta.o{animation-delay:.5s,0s}
+.cta{color:#0b5fb3;transition:transform .2s;animation:rise .8s .4s both,pulse 2.8s 1.4s infinite}
+.cta:hover{transform:translateY(-3px) scale(1.04)}.cta.o{color:#fff}
+.card{animation:rise .6s both;transition:transform .25s,box-shadow .25s;border-color:#d7e7e4}
+.steps .card:nth-child(1){animation-delay:.05s}.steps .card:nth-child(2){animation-delay:.15s}.steps .card:nth-child(3){animation-delay:.25s}
+.steps .card{border-top:4px solid var(--grn)}.steps .card:nth-child(2){border-top-color:var(--blu)}
+.steps .card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(21,101,192,.16)}
+#teamCard h2{color:var(--blu)}
+.tm{transition:transform .25s}.tm:hover{transform:translateY(-6px)}
+.tm .av{animation:ring 4s ease-in-out infinite;transition:transform .25s}.tm:hover .av{transform:scale(1.07)}
+.tm strong{color:var(--ink)}.tm small{color:var(--grn);font-weight:600}
+.tabs button{transition:all .2s}.tabs button:hover{transform:translateY(-2px);border-color:var(--grn)}
+.tabs button.on{background:linear-gradient(120deg,var(--blu),var(--grn));border-color:transparent}
+fieldset{border-color:#cfe6df;transition:border-color .25s}fieldset:focus-within{border-color:var(--grn)}
+legend{color:var(--blu)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--grn);box-shadow:0 0 0 3px rgba(22,163,74,.2)}
+.go{background:linear-gradient(120deg,var(--blu),var(--grn));background-size:200% 100%;transition:background-position .4s,transform .2s,box-shadow .2s}
+.go:hover:not(:disabled){background-position:100% 0;transform:translateY(-2px);box-shadow:0 10px 22px rgba(22,163,74,.3)}
+.go:disabled::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
+.sec{border-color:var(--blu);color:var(--blu);transition:all .2s}.sec:hover{background:var(--blu);color:#fff}
+.clist .ci{transition:all .2s}.clist .ci:hover{border-color:var(--grn);background:#f3fbf6}
+.clist .ci:has(input:checked){background:#ecfdf5;border-color:var(--grn);box-shadow:0 4px 14px rgba(22,163,74,.15)}
+.ci .more{animation:rise .35s both}
+#doneCard{animation:pop .6s both;border-top:4px solid var(--grn)}
+.ref{color:var(--blu)}
+#home,#portal{animation:rise .5s both}
+.dot{background:var(--grn);opacity:.35}
+/* admin look */
+nav{background:linear-gradient(90deg,#0b5fb3,#16a34a)}
+nav button{transition:all .2s}nav button:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
+nav button.on{background:#fff;color:#0b5fb3}
+button.b{background:linear-gradient(120deg,var(--blu),var(--grn));transition:transform .2s,box-shadow .2s}
+button.b:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(21,101,192,.25)}
+button.b.g{background:transparent;color:var(--blu);border:1px solid var(--blu)}
+button.b.g:hover{background:rgba(21,101,192,.08);box-shadow:none}
+.stat b{color:var(--blu)}.stat:nth-child(even) b{color:var(--grn)}
+tr.gh td{color:var(--blu);background:#eef8f4}
+.batch h3{color:var(--blu);border-left:5px solid var(--grn);padding-left:10px}
+tr.r{transition:background .15s}tr.r:hover{background:#ecfdf5}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== WHOLE-PAGE ANIMATED BACKGROUND ===== */
+body{background:#f4faf8}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#eef8f4,#ffffff 55%,#edf5fc)}
+#bg .b{position:absolute;border-radius:50%;filter:blur(70px);opacity:.36;animation:drift 24s ease-in-out infinite}
+#bg .b1{width:46vmax;height:46vmax;left:-14vmax;top:-12vmax;background:#16a34a}
+#bg .b2{width:40vmax;height:40vmax;right:-12vmax;top:18vh;background:#1565c0;animation-delay:-8s;animation-duration:30s}
+#bg .b3{width:36vmax;height:36vmax;left:18vw;bottom:-16vmax;background:#0ea5e9;animation-delay:-14s}
+#bg .b4{width:26vmax;height:26vmax;right:12vw;bottom:8vh;background:#22c55e;animation-delay:-4s;animation-duration:28s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6vw,5vh) scale(1.12)}66%{transform:translate(-5vw,8vh) scale(.94)}}
+#bg svg{position:absolute;left:0;width:100%;height:110px;opacity:.3;transform:translateY(calc(var(--sy,0) * -0.08px))}
+#bg svg path{fill:none;stroke-width:2.5;stroke-dasharray:1600;stroke-dashoffset:1600;animation:ecg 7s linear infinite}
+#bg .e1{top:20%}#bg .e1 path{stroke:#1565c0}#bg .e2{top:55%}#bg .e2 path{stroke:#16a34a;animation-delay:-3s}#bg .e3{top:84%}#bg .e3 path{stroke:#0ea5e9;animation-delay:-5s}
+#bg .pl{position:absolute;bottom:-60px;font-weight:700;color:rgba(22,163,74,.3);animation:floatup linear infinite}#bg .pl.bl{color:rgba(21,101,192,.28)}
+@keyframes floatup{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-118vh) rotate(200deg);opacity:0}}
+@media(max-width:600px){#bg .b{filter:blur(40px)}}
+.rv{opacity:0;transform:translateY(30px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);animation:none!important}
+.rv.in{opacity:1;transform:none;transition:transform .25s,box-shadow .25s,opacity .3s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+/* ===== FULL-PAGE PICTURE SLIDESHOW (uploaded by the super admin) ===== */
+#bgimgs{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+#bgimgs .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease}
+#bgimgs .sl.on{opacity:1;animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+body.has-img #bg{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.22))}
+body.has-img #bg .b{opacity:.16}body.has-img #bg svg{opacity:.4}
+body.has-img header{background:linear-gradient(120deg,rgba(11,95,179,.6),rgba(14,143,138,.52) 52%,rgba(22,163,74,.52));background-size:220% 220%}
+body.has-img .card{background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.has-img footer{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+body.has-img .tabs button:not(.on){background:rgba(255,255,255,.85)}
+/* ===== SIGN IN / CREATE ACCOUNT POP-UP ===== */
+.pop{position:fixed;inset:0;z-index:80;background:rgba(8,30,40,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.popbox{position:relative;background:#fff;border-radius:18px;max-width:430px;width:100%;padding:28px 22px 22px;text-align:center;box-shadow:0 22px 60px rgba(0,0,0,.4);animation:pop .35s both}
+.popbox h2{margin:0 0 8px;color:var(--blu);font-size:1.35rem}
+.popbox p{color:var(--mute);margin:0 0 16px;line-height:1.45}
+.popbox .go{display:block;width:100%;margin-top:10px;padding:14px 12px;font-size:1.05rem}
+.popbox .go small{display:block;font-weight:400;opacity:.92;font-size:.85rem;margin-top:2px}
+.popbox .go.alt{background:#fff;color:var(--blu);border:2px solid var(--blu)}
+.popbox .go.alt:hover:not(:disabled){background:#eef4fc;transform:translateY(-2px);box-shadow:none}
+.popx{position:absolute;right:10px;top:6px;border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:var(--mute)}
+.popnote{margin-top:14px;color:var(--mute);font-size:.85rem}
+.popbox .go small{color:rgba(255,255,255,.96)}.popbox .go.alt small{color:var(--mute)}
+/* ===== LIGHT DESIGN: fewer effects for slow phones and slow networks ===== */
+.liteBtn{display:block;margin:8px auto 0;background:none;border:0;color:var(--blu);text-decoration:underline;cursor:pointer;font-size:.85rem}
+body.lite #bg .b,body.lite #bg svg,body.lite #bg .pl,body.lite header .ecg,body.lite header::before,body.lite header::after{display:none!important}
+body.lite header{animation:none}
+body.lite .card{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.lite .rv{opacity:1;transform:none;transition:none}
+body.lite *,body.lite *::before,body.lite *::after{animation:none!important;transition:none!important}
+@media(max-width:700px){#bg .b{filter:blur(28px)}body.has-img .card{backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style></head><body>
+<div id="bgimgs" aria-hidden="true"></div>
+<div id="bg" aria-hidden="true"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i>
+<svg class="e1" viewBox="0 0 800 120" preserveAspectRatio="none"><path d="M0 70H120l15-40 20 80 20-70 12 30H330l15-40 20 80 20-70 12 30H540l15-40 20 80 20-70 12 30H800"/></svg>
+<svg class="e2" viewBox="0 0 800 120" preserveAspectRatio="none"><path d="M0 70H90l15-40 20 80 20-70 12 30H300l15-40 20 80 20-70 12 30H520l15-40 20 80 20-70 12 30H800"/></svg>
+<svg class="e3" viewBox="0 0 800 120" preserveAspectRatio="none"><path d="M0 70H150l15-40 20 80 20-70 12 30H360l15-40 20 80 20-70 12 30H600l15-40 20 80 20-70 12 30H800"/></svg>
+<span class="pl" style="left:6%;font-size:26px;animation-duration:19s">+</span><span class="pl bl" style="left:15%;font-size:18px;animation-duration:24s;animation-delay:-6s">+</span>
+<span class="pl" style="left:27%;font-size:34px;animation-duration:21s;animation-delay:-12s">+</span><span class="pl bl" style="left:38%;font-size:22px;animation-duration:26s;animation-delay:-3s">+</span>
+<span class="pl" style="left:51%;font-size:28px;animation-duration:18s;animation-delay:-9s">+</span><span class="pl bl" style="left:63%;font-size:20px;animation-duration:23s;animation-delay:-15s">+</span>
+<span class="pl" style="left:74%;font-size:32px;animation-duration:20s;animation-delay:-5s">+</span><span class="pl bl" style="left:85%;font-size:24px;animation-duration:25s;animation-delay:-11s">+</span>
+<span class="pl" style="left:93%;font-size:18px;animation-duration:22s;animation-delay:-8s">+</span></div>
+<div id="pub">
+<header id="hero"><svg class="ecg" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70H120l15-40 20 80 20-70 12 30H330l15-40 20 80 20-70 12 30H540l15-40 20 80 20-70 12 30H800"/></svg><div class="eyebrow">&#129658; Department of Nursing and Midwifery</div>
+<h1 id="siteTitle">Welcome to the Nursing and Midwifery Department Examination Results Resolution Platform</h1>
+<p id="welcomeMsg">Your results matter to us. If an examination result is missing, incorrect, withheld or not yet uploaded, tell us here. Every report is recorded, grouped and presented to the department so it can be resolved. Fill in the required spaces, keep your reference number, and track your case until your results are released. Thank you.</p>
+<a class="cta" href="#" id="ctaLogin">Student login / Create account</a><a class="cta o" href="#" id="ctaReport">Report an issue</a><a class="cta o" href="#" id="ctaTrack">Track my case</a></header>
+<main>
+<div id="home">
+<div class="grid steps">
+<div class="card"><b>1. Create your account</b><br><small>Sign up once with your student ID and a password, then log in any time.</small></div>
+<div class="card"><b>2. Report</b><br><small>Choose your level, tick every course with a problem and submit.</small></div>
+<div class="card"><b>3. Track</b><br><small>See all your reports and their progress under My reports, or use a reference number.</small></div></div>
+<section class="card" id="contactCard" hidden><h2 style="margin-top:0">Contact us</h2><div class="grid" id="contactList"></div></section>
+</div>
+<div id="portal" hidden>
+<button class="sec" id="backHome" type="button">&larr; Back to welcome page</button>
+  <div class="tabs" id="start" style="margin-top:12px">
+    <button id="tabReport" class="on" type="button">Report an issue</button>
+    <button id="tabMine" type="button">My reports</button>
+    <button id="tabTrack" type="button">Track my case</button>
+  </div>
+
+  <div id="acctBar" class="card" hidden>
+    <div class="row" style="align-items:center"><div><b id="acctWho"></b><br><small>Logged in</small></div>
+      <div style="text-align:right"><button class="sec" id="chgPw" type="button">Change password</button> <button class="sec" id="logoutBtn" type="button">Log out</button></div></div>
+    <div id="pwBox" hidden>
+      <label for="oldPw">Current password</label><input id="oldPw" type="password" autocomplete="current-password" maxlength="72">
+      <label for="newPw">New password <small>(8+ characters, letters and numbers)</small></label><input id="newPw" type="password" autocomplete="new-password" maxlength="72">
+      <button class="go" id="pwBtn" type="button">Save new password</button>
+    </div>
+    <div id="typeBox" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+      <label for="stType" style="margin-top:0">My programme type</label>
+      <div class="arow"><select id="stType" style="flex:1"><option value="">Select</option><option value="Regular">Regular</option><option value="Assess">Assess</option><option value="Top-Up">Top-Up</option></select><button class="sec" id="typeBtn" type="button">Save</button></div>
+      <small id="typeNote"></small>
+    </div>
+    <div id="acctMsg"></div>
+  </div>
+
+  <div id="authBox" class="card" hidden>
+    <h2 style="margin-top:0">Student account</h2>
+    <small>Log in with your student ID and password, or create your account (once) the first time.</small>
+    <div class="tabs" style="margin-top:12px"><button id="aLogin" class="on" type="button">Log in</button><button id="aReg" type="button">Create account</button></div>
+    <form id="loginF" autocomplete="on" novalidate>
+      <label for="lId">Student ID</label><input id="lId" maxlength="30" autocomplete="username" autocapitalize="characters" required>
+      <label for="lPw">Password</label><input id="lPw" type="password" maxlength="72" autocomplete="current-password" required>
+      <input id="lHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+      <div id="lMsg"></div>
+      <button class="go" id="lBtn" type="submit">Log in</button>
+      <div class="msg warn" id="forgotBox" style="display:none"><b>Forgot your password?</b><br>Contact your course rep and pay <b>10 cedis</b>, or contact <a href="tel:0209684674" style="font-weight:700">0209684674</a> (<a href="https://wa.me/233209684674" target="_blank" rel="noopener noreferrer" style="font-weight:700">WhatsApp</a>).</div>
+      <button type="button" class="b" id="payResetBtn" style="margin-top:14px;width:100%">Forgot password?</button>
+    </form>
+    <form id="regF" autocomplete="off" novalidate hidden>
+      <label for="rId">Student ID (index number)</label><input id="rId" maxlength="30" autocapitalize="characters" required>
+      <label for="rName">Full name</label><input id="rName" maxlength="100" autocomplete="name" required>
+      <label for="rYear">Which year were you admitted?</label><select id="rYear" required></select>
+      <label for="rProg">Which programme were you admitted under?</label>
+      <select id="rProg" required><option value="">Select</option><option value="Nursing">Nursing</option><option value="Midwifery">Midwifery</option></select>
+      <label for="rInt">Which intake were you admitted under?</label>
+      <select id="rInt" required><option value="">Select</option><option value="January">January Intake</option><option value="September">September Intake</option></select>
+      <label for="rType">What type of student are you?</label>
+      <select id="rType" required><option value="">Select</option><option value="Regular">Regular</option><option value="Assess">Assess</option><option value="Top-Up">Top-Up</option></select>
+      <label for="rPhone">Phone / WhatsApp number</label><input id="rPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="e.g. 0241234567" required>
+      <small>Used only by the department to contact you about your results.</small>
+      <label for="rPw">Choose a password <small>(8+ characters, letters and numbers)</small></label><input id="rPw" type="password" maxlength="72" autocomplete="new-password" required>
+      <label for="rPw2">Repeat the password</label><input id="rPw2" type="password" maxlength="72" autocomplete="new-password" required>
+      <input id="rHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+      <div id="rMsg"></div>
+      <button class="go" id="rBtn" type="submit">Create my account</button>
+    </form>
+  </div>
+
+  <section id="reportView">
+    <div class="card"><small id="instructions">Report each examination problem separately.</small></div>
+    <div id="loadErr" class="msg bad" hidden></div>
+
+    <div class="card" id="formCard">
+      <form id="f" autocomplete="off" novalidate>
+        <fieldset><legend>1. Your level</legend>
+          <div id="whoAmI" class="msg ok"></div>
+          <div style="display:none">
+            <select id="year" required></select>
+            <select id="programme" required disabled><option value="">Select</option><option value="Nursing">Nursing</option><option value="Midwifery">Midwifery</option></select>
+            <select id="intake" required disabled><option value="">Select</option><option value="January">January Intake</option><option value="September">September Intake</option></select>
+          </div>
+          <label for="affLevel">Which academic level are you experiencing the examination results issue in?</label>
+          <select id="affLevel" required disabled><option value="">Select</option><option value="100">Level 100</option><option value="200">Level 200</option><option value="300">Level 300</option><option value="400">Level 400</option></select>
+          <small>Choose the level where the problem happened, not necessarily your current level.</small>
+        </fieldset>
+
+        <fieldset><legend>2. Your courses</legend>
+          <div id="courseMsg" class="msg warn">Choose your level to see your courses.</div>
+          <div id="courseList" class="clist"></div>
+          <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+        </fieldset>
+
+        <div id="formMsg"></div>
+        <button class="go" id="submitBtn" type="submit">Submit report</button>
+      </form>
+    </div>
+
+    <div class="card" id="doneCard" hidden>
+      <h2 style="margin-top:0">Report submitted</h2>
+      <p>Keep this reference number. You need it to track your case.</p>
+      <div class="ref" id="refOut"></div>
+      <div id="uploadNote"></div>
+      <button class="sec" id="copyBtn" type="button">Copy reference</button>
+      <button class="sec" id="againBtn" type="button">Report another issue</button>
+    </div>
+  </section>
+
+  <section id="mineView" hidden>
+    <div class="card"><h3 style="margin-top:0">My reports</h3><div id="mineList"></div></div>
+  </section>
+
+  <section id="trackView" hidden>
+    <div class="card">
+      <label for="trackRef" style="margin-top:0">Case reference number</label>
+      <input id="trackRef" placeholder="EX-XXXXXXXXXX" maxlength="20" autocapitalize="characters">
+      <button class="go" id="trackBtn" type="button">Check status</button>
+      <div id="trackOut"></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer>Your details are only seen by authorised administrators.<br><button id="liteBtn" type="button" class="liteBtn"></button><button class="dot" id="staffLink" type="button" aria-label="Staff" title=""></button></footer>
+
+</div>
+<div id="authPop" class="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT">
+  <div class="popbox">
+    <button class="popx" id="popClose" type="button" aria-label="Close">&times;</button>
+    <h2 id="popT">Sign in to report an issue</h2>
+    <p>To report an issue you need a student account. It keeps your report linked to you, so you can follow its progress.</p>
+    <button class="go" id="popLogin" type="button">Sign in<small>I already have an account</small></button>
+    <button class="go alt" id="popReg" type="button">Create an account<small>I am new here (takes about a minute)</small></button>
+    <div class="popnote">Not sure? Choose &ldquo;Create an account&rdquo;. You only do it once.</div>
+  </div>
+</div>
+<div id="adm" hidden>
+<div id="login" class="card"><h2>Admin sign in</h2>
+<input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+<button class="b" id="go" style="width:100%">Sign in</button><div id="lm"></div></div>
+
+<div id="app" hidden>
+<nav><b id="who"></b><button data-t="overview">Overview</button><button data-t="cases">Cases</button><button data-t="courses">Courses by batch</button><button data-t="cats">Issue types</button><button data-t="site">Website &amp; team</button><button data-t="students">Student accounts</button><button data-t="audit" hidden>Audit log</button><button id="back">Public site</button><button id="out">Sign out</button></nav>
+<main>
+<section id="v-overview"></section>
+<section id="v-cases" hidden>
+ <div class="card noprint"><div class="f">
+  <input id="q" placeholder="Name or index number">
+  <select id="fy"></select><select id="fp"><option value="">All programmes</option><option>Nursing</option><option>Midwifery</option></select><select id="fi"><option value="">All intakes</option><option>January</option><option>September</option></select>
+  <select id="ftype"><option value="">All programme types</option><option>Regular</option><option>Assess</option><option>Top-Up</option><option value="Not stated">Not stated</option></select>
+  <select id="fc"></select><select id="fl"><option value="">All levels</option><option>100</option><option>200</option><option>300</option><option>400</option></select>
+  <select id="fs"><option value="">All semesters</option><option value="1">First Semester</option><option value="2">Second Semester</option></select>
+  <select id="fk"></select><select id="ft"></select></div>
+  <button class="b" id="apply">Search</button> <button class="b g" id="prt">Print / Save as PDF</button> <button class="b g" id="wab">Message students (WhatsApp)</button> <button class="b g" id="bulk">Update status for all shown</button> <button class="b g" id="xls">Download Excel</button> <button class="b g" id="csv">Export CSV</button> <span id="cnt"></span><div id="cm"></div></div>
+ <div class="card"><div id="ph"></div><div id="tbWrap"></div></div>
+ <div id="detail" class="card" hidden></div>
+</section>
+<section id="v-site" hidden></section><section id="v-audit" hidden></section><section id="v-students" hidden></section><section id="v-courses" hidden></section><section id="v-cats" hidden></section>
+</main></div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+window.addEventListener("error",e=>{document.body.insertAdjacentHTML("afterbegin",'<p style="background:#b3261e;color:#fff;padding:10px;margin:0;font-size:14px">Page error: '+String(e.message).replace(/</g,"&lt;")+"</p>")});
+if(typeof supabase==="undefined"){document.body.insertAdjacentHTML("afterbegin",'<p style="background:#b3261e;color:#fff;padding:12px;margin:0">The page could not load its database library. Check your internet connection and refresh.</p>');}
+// ===== PUT YOUR TWO VALUES HERE (Supabase > Project Settings > API) =====
+const SUPABASE_URL="https://vmoxzwipxmqkeukahnms.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_m-wY_RbuqGDySB-tckEgEQ_uRq9d-mt"; // anon public key ONLY, never service_role
+// =========================================================================
+const $=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);k.forEach(x=>e.append(x));return e};
+const LITEKEY="xlite";
+const liteAuto=(()=>{try{const c=navigator.connection||{};return !!(c.saveData||/^(slow-)?2g$|^3g$/.test(c.effectiveType||"")||(navigator.deviceMemory&&navigator.deviceMemory<=2))}catch(e){return false}})();
+const liteSaved=(()=>{try{return localStorage.getItem(LITEKEY)}catch(e){return null}})();
+function setLite(on,remember){document.body.classList.toggle("lite",!!on);if(remember){try{localStorage.setItem(LITEKEY,on?"1":"0")}catch(e){}}const b=document.getElementById("liteBtn");if(b)b.textContent=on?"Switch to the full design":"Page is slow? Switch to the light design"}
+setLite(liteSaved==="1"||(liteSaved===null&&liteAuto),false);
+const DEMO=location.hash==="#demo";
+// Some browsers/previews cannot pass Headers objects around; this converts them to plain text first.
+const safeFetch=(url,opts)=>{opts=opts||{};if(typeof Headers!=="undefined"&&opts.headers instanceof Headers){const h={};opts.headers.forEach((v,k)=>{h[k]=v});opts=Object.assign({},opts,{headers:h})}return fetch(url,opts)};
+const db=DEMO?demoClient():supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{global:{fetch:safeFetch}});
+if(DEMO)document.body.insertAdjacentHTML("afterbegin",'<p style="background:#8a5a00;color:#fff;margin:0;padding:8px;text-align:center;font-size:14px;position:sticky;top:0;z-index:9">DEMO MODE: sample data only. Nothing is saved or sent. Remove #demo from the web address for the real site.</p>');
+// ---- Demo: a fake in-memory database so you can try the whole site. It never touches Supabase.
+function demoClient(){
+ const id=()=>"d"+Math.random().toString(36).slice(2,9);let inn=false;
+ const ST=[["s1","New"],["s2","Under Review"],["s3","More Information Required"],["s4","Submitted to Department"],["s5","Resolved"],["s6","Declined"]];
+ const CO=["Anatomy","Physiology","Pharmacology","Pathology","Basic Nursing","First Aid"];
+ const KA=["Missing examination results","Incorrect examination results","Results not uploaded","Other examination-related issue"];
+ const T={admin_profiles:[{user_id:"demo",full_name:"Demo Admin",role:"super_admin",is_active:true}],
+  courses:CO.map((n,i)=>({id:"c"+i,name:n,is_active:true})),programme_types:[["Regular",10],["Access",20],["Top-Up",30]].map(a=>({name:a[0],sort_order:a[1],is_active:true})),
+  issue_categories:KA.map((n,i)=>({id:"k"+i,name:n,requires_explanation:i===3,sort_order:i*10,is_active:true})),
+  case_statuses:ST.map((a,i)=>({id:a[0],name:a[1],sort_order:i*10,is_active:true})),
+  case_notes:[],case_status_history:[],case_documents:[],
+  site_settings:[{key:"welcome_title",value:"Welcome to the Nursing and Midwifery Department Examination Results Resolution Platform",is_public:true},{key:"max_upload_mb",value:5,is_public:true},{key:"allowed_mime_types",value:["image/jpeg","image/png","application/pdf"],is_public:true},{key:"max_files_per_case",value:3,is_public:true},{key:"tracking_enabled",value:true,is_public:true}],
+  team_members:[["Head of Department (HOD)","Dr. Sample Name","Your success is our priority."],["Administrator","Sample Administrator",""],["Nursing Coordinator","Sample Coordinator",""],["Clinical Coordinator","Sample Clinical Coordinator",""]].map((a,i)=>({id:"t"+i,role_title:a[0],full_name:a[1],message:a[2],photo:null,sort_order:i*10,is_active:true}))};
+ T.accts=[];T.sess={};T.extras={};T.site_contacts=[{id:"sc1",kind:"phone",label:"Course rep / help line",value:"0209684674",help_contact:true,sort_order:10,is_active:true},{id:"sc2",kind:"whatsapp",label:"WhatsApp",value:"0209684674",help_contact:true,sort_order:20,is_active:true},{id:"sc3",kind:"email",label:"Department email",value:"department@example.com",help_contact:false,sort_order:30,is_active:true}];const prof=ac=>({index_number:ac.idx,full_name:ac.name,contact:ac.contact,year:ac.year,programme:ac.prog,intake:ac.intake});const byTok=t=>{const i=T.sess[t];return T.accts.find(x=>x.id===i&&x.active)};
+ const A=(code,name,sem,y,i,l)=>({programme:"Nursing",id:id(),course_id:"c"+CO.indexOf(name),code,name,semester:sem,is_active:true,year:y,intake:i,level:l});
+ T.course_assignments=[A("ANA101","Anatomy",1,2024,"January",100),A("PHY101","Physiology",1,2024,"January",100),A("NUR101","Basic Nursing",2,2024,"January",100),A("FAD101","First Aid",1,2024,"September",100)];
+ const NM=["Ama Mensah","Kofi Boateng","Esi Quaye","Yaw Owusu","Abena Asare","Kwame Darko","Efua Addo","Nana Appiah"];
+ T.v_cases_full=T.cases=NM.map((n,i)=>{const yr=2022+i%3,it=i%2?"September":"January",L=[100,200,300,400][i%4];return{id:"x"+i,reference_number:"EX-DEMO"+(1000+i),full_name:n,index_number:"NMS/"+yr+"/"+(100+i),admission_year:yr,intake:it,batch_label:yr+" - Nursing - "+it+" Intake",programme:"Nursing",course_id:"c"+i%6,course_name:CO[i%6],category_id:"k"+i%3,category_name:KA[i%3],other_explanation:null,status_id:ST[i%3][0],status_name:ST[i%3][1],current_level:400,affected_level:L,affected_semester:1+i%2,description:"Sample description of an examination problem for demonstration.",document_count:0,contact:"024123"+(1000+i),course_code:"",created_at:new Date().toISOString(),updated_at:new Date().toISOString()}});
+ const from=t=>{const q={f:[],op:"select",pl:null,one:false,lim:1e9,ord:null},b={};
+  const match=r=>q.f.every(([k,v])=>String(r[k])===String(v));
+  b.select=()=>b;b.or=()=>b;b.eq=(k,v)=>{q.f.push([k,v]);return b};b.limit=n=>{q.lim=n;return b};b.range=()=>b;b.not=()=>b;b.neq=()=>b;b.like=()=>b;b["in"]=()=>b;b.order=k=>{if(!q.ord)q.ord=k;return b};
+  b.insert=r=>{q.op="insert";q.pl=r;return b};b.update=r=>{q.op="update";q.pl=r;return b};b.delete=()=>{q.op="delete";return b};b.upsert=r=>{q.op="upsert";q.pl=r;return b};
+  const run=async()=>{const a=T[t]||(T[t]=[]);let d=null;
+   if(q.op==="insert"){const r={id:id(),is_active:true,sort_order:99,photo:null,message:"",full_name:"",...q.pl};a.push(r);d=[r]}
+   else if(q.op==="update"){a.filter(match).forEach(r=>{Object.assign(r,q.pl);if(t==="cases"&&q.pl.status_id)r.status_name=(T.case_statuses.find(x=>x.id===q.pl.status_id)||{}).name})}
+   else if(q.op==="delete"){T[t]=a.filter(r=>!match(r))}
+   else if(q.op==="upsert"){[].concat(q.pl).forEach(r=>{const o=a.find(x=>x.key===r.key);o?Object.assign(o,r):a.push(r)})}
+   else{d=a.filter(match);if(q.ord)d=d.slice().sort((x,y)=>String(x[q.ord]).localeCompare(String(y[q.ord]),undefined,{numeric:true}));d=d.slice(0,q.lim);if(q.one)d=d[0]||null}
+   return{data:d,error:null}};
+  b.maybeSingle=()=>{q.one=true;return run()};b.then=(a,c)=>run().then(a,c);return b};
+ const cnt=f=>T.v_cases_full.reduce((o,r)=>{const k=f(r);o[k]=(o[k]||0)+1;return o},{});
+ const rpc=async(n,a)=>{const c=T.v_cases_full;
+  if(n==="dashboard_stats")return{data:{total_cases:c.length,unique_students:new Set(c.map(r=>r.index_number)).size,active_courses:T.courses.filter(x=>x.is_active).length,batches_represented:new Set(c.map(r=>r.batch_label)).size,by_level:cnt(r=>r.affected_level),by_semester:cnt(r=>r.affected_semester),by_status:cnt(r=>r.status_name),top_courses:Object.entries(cnt(r=>r.course_name)).map(([course,cases])=>({course,cases}))},error:null};
+  if(n==="admin_delete_case"){const i=c.findIndex(x=>x.id===a.p_case_id);if(i>-1)c.splice(i,1);return{data:{status:"ok"},error:null}}
+  if(n==="admin_get_alert_config")return{data:{status:"ok",enabled:false,provider:"brevo",from:"",emails:"",site_url:"",has_key:false,cron:true},error:null};
+  if(n==="admin_set_alert_config"||n==="admin_alert_send_now")return{data:{status:"ok"},error:null};
+  if(n==="admin_send_test_alert")return{data:{status:"ok",request_id:1},error:null};
+  if(n==="admin_alert_last_result")return{data:{status:"ok",status_code:201,content:"",error:null},error:null};
+  if(n==="admin_db_usage")return{data:{status:"ok",db_bytes:61000000,limit_bytes:524288000,auto_cleanup:true,tables:[{name:"audit_logs",bytes:9000000},{name:"cases",bytes:4000000},{name:"site_settings",bytes:2000000}]},error:null};
+  if(n==="admin_cleanup_now")return{data:{status:"ok",attempts:120,sessions:14,audit:0,deleted:0},error:null};
+  if(n==="get_courses")return{data:T.course_assignments.filter(r=>r.is_active&&r.year===a.p_year&&r.programme===a.p_programme&&(r.ptype||"Regular")===(a.p_type||"Regular")&&r.intake===a.p_intake&&r.level===a.p_level).map(r=>({assignment_id:r.id,course_id:r.course_id,code:r.code,name:r.name,semester:r.semester})),error:null};
+  if(n==="admin_list_assignments")return{data:T.course_assignments.filter(r=>r.year===a.p_year&&r.programme===a.p_programme&&(r.ptype||"Regular")===(a.p_type||"Regular")&&r.intake===a.p_intake&&r.level===a.p_level).map(r=>({...r,course_active:true})),error:null};
+  if(n==="admin_assign_course"){if(T.course_assignments.some(r=>r.name.toLowerCase()===a.p_name.trim().toLowerCase()&&r.year===a.p_year&&r.programme===a.p_programme&&(r.ptype||"Regular")===(a.p_type||"Regular")&&r.intake===a.p_intake&&r.level===a.p_level))return{data:{status:"error",message:"That course is already assigned to this group."},error:null};
+   T.course_assignments.push({id:id(),course_id:id(),code:(a.p_code||"").toUpperCase(),name:a.p_name.trim(),semester:a.p_semester,is_active:a.p_active,programme:a.p_programme,ptype:a.p_type||"Regular",year:a.p_year,intake:a.p_intake,level:a.p_level});return{data:{status:"ok"},error:null}}
+  if(n==="submit_complaint")return{data:{status:"ok",cases:a.p_items.map(x=>({reference_number:"EX-DEMO"+Math.floor(Math.random()*9000+1000),case_id:id(),assignment_id:x.assignment_id}))},error:null};
+  if(n==="student_register"){if(T.accts.some(x=>x.idx===a.p_index.toUpperCase()))return{data:{status:"error",message:"This student ID already has an account. Please log in."},error:null};
+   const ac={id:id(),idx:a.p_index.toUpperCase(),name:a.p_name,contact:a.p_contact,pw:a.p_password,year:a.p_year,prog:a.p_programme,intake:a.p_intake,active:true,rep:[]};T.accts.push(ac);const tk="t"+id();T.sess[tk]=ac.id;return{data:{status:"ok",token:tk,profile:prof(ac)},error:null}}
+  if(n==="student_login"){const ac=T.accts.find(x=>x.idx===a.p_index.toUpperCase());if(!ac||ac.pw!==a.p_password)return{data:{status:"error",message:"Wrong student ID or password."},error:null};const tk="t"+id();T.sess[tk]=ac.id;return{data:{status:"ok",token:tk,profile:prof(ac)},error:null}}
+  if(n==="student_me"){const ac=byTok(a.p_token);return{data:ac?{status:"ok",profile:prof(ac)}:{status:"login_required"},error:null}}
+  if(n==="student_logout"){delete T.sess[a.p_token];return{data:{status:"ok"},error:null}}
+  if(n==="student_change_password"){const ac=byTok(a.p_token);if(!ac)return{data:{status:"login_required"},error:null};if(ac.pw!==a.p_old)return{data:{status:"error",message:"Your current password is wrong."},error:null};ac.pw=a.p_new;return{data:{status:"ok"},error:null}}
+  if(n==="student_my_reports"){const ac=byTok(a.p_token);return{data:ac?{status:"ok",reports:ac.rep}:{status:"login_required"},error:null}}
+  if(n==="submit_report"){const ac=byTok(a.p_token);if(!ac)return{data:{status:"login_required",message:"Please log in again."},error:null};
+   const cs=a.p_items.map(x=>{const as=T.course_assignments.find(r=>r.id===x.assignment_id);const ref="EX-DEMO"+Math.floor(Math.random()*9000+1000);
+    ac.rep.unshift({reference:ref,course:as?(as.code+" - "+as.name):"Course",level:a.p_level,semester:as?as.semester:null,issue:(T.issue_categories.find(k=>k.id===x.category_id)||{}).name||"",status:"New",submitted:new Date().toISOString(),updated:new Date().toISOString()});
+    return{reference_number:ref,case_id:id(),assignment_id:x.assignment_id}});return{data:{status:"ok",cases:cs},error:null}}
+  if(n==="admin_list_student_accounts")return{data:T.accts.map(x=>({id:x.id,index_number:x.idx,full_name:x.name,contact:x.contact,batch:x.year+" - "+x.prog+" - "+x.intake,created_at:new Date().toISOString(),last_login_at:null,is_active:x.active,locked:false,reports:x.rep.length})),error:null};
+  if(n==="student_get_extras"){const ac=byTok(a.p_token);if(!ac)return{data:{status:"login_required"},error:null};const e=T.extras[ac.idx]||{};return{data:{status:"ok",student_type:e.student_type||null,intake_year:e.intake_year||null},error:null}}
+  if(n==="student_set_type"){const ac=byTok(a.p_token);if(!ac)return{data:{status:"login_required"},error:null};T.extras[ac.idx]=Object.assign(T.extras[ac.idx]||{},{index_number:ac.idx,student_type:a.p_type});return{data:{status:"ok"},error:null}}
+  if(n==="admin_list_student_extras")return{data:Object.values(T.extras),error:null};
+  if(n==="admin_set_student_year"){const k=String(a.p_index).toUpperCase();T.extras[k]=Object.assign(T.extras[k]||{},{index_number:k,intake_year:a.p_year});const ac=T.accts.find(x=>x.idx===k);if(ac)ac.year=a.p_year;return{data:{status:"ok"},error:null}}
+  if(n==="admin_set_student_type"){const k=String(a.p_index).toUpperCase();T.extras[k]=Object.assign(T.extras[k]||{},{index_number:k,student_type:a.p_type});return{data:{status:"ok"},error:null}}
+  if(n==="admin_reset_student_password"){const ac=T.accts.find(x=>x.id===a.p_account_id);if(ac)ac.pw=a.p_new;return{data:{status:"ok"},error:null}}
+  if(n==="admin_set_student_active"){const ac=T.accts.find(x=>x.id===a.p_account_id);if(ac)ac.active=a.p_active;return{data:{status:"ok"},error:null}}
+  if(n==="admin_delete_student_account"){T.accts=T.accts.filter(x=>x.id!==a.p_account_id);return{data:{status:"ok"},error:null}}
+  if(n==="submit_cases")return{data:{status:"ok",cases:a.p_items.map(x=>({status:"ok",reference_number:"EX-DEMO"+Math.floor(Math.random()*9000+1000),case_id:id(),course_id:x.course_id}))},error:null};
+  if(n==="submit_case")return{data:{status:"ok",reference_number:"EX-DEMO"+Math.floor(Math.random()*9000+1000),case_id:id()},error:null};
+  if(n==="track_case")return{data:{status:"ok",case_status:"Under Review",course:"Anatomy",level:200,semester:1,submitted:new Date().toISOString(),last_updated:new Date().toISOString()},error:null};
+  return{data:{status:"ok"},error:null}};
+ return{from,rpc,auth:{mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:"aal2",nextLevel:"aal2"}}),listFactors:async()=>({data:{totp:[]}}),enroll:async()=>({data:{id:"f1",totp:{qr_code:"data:image/svg+xml;utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'/>",secret:"DEMOKEY"}},error:null}),challenge:async()=>({data:{id:"c1"}}),verify:async()=>({error:null})},signInWithPassword:async()=>{inn=true;return{data:{},error:null}},getSession:async()=>({data:{session:inn?{user:{id:"demo"}}:null}}),signOut:async()=>{inn=false;return{}}},
+  storage:{from:()=>({remove:async()=>({error:null}),upload:async()=>({error:null}),createSignedUrl:async()=>({data:null})})}}}
+
+let me=null,lk={courses:[],cats:[],sts:[]},rows=[];
+const note=(box,t,ok)=>{box.replaceChildren(t?el("div",{className:"amsg"+(ok?" ok":""),textContent:t}):"")};
+const nm=(a,id)=>(a.find(x=>x.id===id)||{}).name||"";
+
+const LOCKKEY="xlk";const lockGet=()=>{try{return JSON.parse(localStorage.getItem(LOCKKEY))||{f:0,u:0,t:0}}catch(e){return{f:0,u:0,t:0}}};const lockSet=o=>{try{localStorage.setItem(LOCKKEY,JSON.stringify(o))}catch(e){}};
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
+$("go").onclick=async()=>{const L=lockGet();if(Date.now()<L.u)return note($("lm"),"Too many attempts. Try again in "+Math.ceil((L.u-Date.now())/60000)+" minute(s).");
+ const {error}=await db.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+ if(error){L.f++;L.t++;if(L.f>=5){L.u=Date.now()+(L.t>=10?15:1)*60000;L.f=0}lockSet(L)}else lockSet({f:0,u:0,t:0});
+ if(error)return note($("lm"),"Sign in failed: "+error.message+(/confirm/i.test(error.message)?" (In Supabase open Authentication > Users, open this user and confirm the email.)":""));$("pw").value="";boot()};
+$("out").onclick=async()=>{await db.auth.signOut({scope:"global"});location.reload()};
+async function boot(){
+ const {data:{session}}=await db.auth.getSession(); if(!session)return;
+ const {data:p,error:pe}=await db.from("admin_profiles").select("full_name,role,is_active").eq("user_id",session.user.id).maybeSingle();
+ if(pe||!p||!p.is_active){await db.auth.signOut();return note($("lm"),pe?"Database error: "+pe.message:"You signed in, but this email is not registered as an administrator yet. Run the admin_profiles insert in Supabase.")}
+ const gate=await mfaGate();if(gate)return;
+ me={id:session.user.id,...p};$("login").hidden=true;$("app").hidden=false;document.querySelector('nav [data-t="audit"]').hidden=me.role!=="super_admin";$("who").textContent=p.full_name+" ("+p.role+")";
+ await lookups();tab("overview")}
+async function lookups(){
+ const [c,k,s]=await Promise.all([db.from("courses").select("*").order("name"),db.from("issue_categories").select("*").order("sort_order"),db.from("case_statuses").select("*").order("sort_order")]);
+ lk={courses:c.data||[],cats:k.data||[],sts:s.data||[]};
+ const opt=(sel,all,rs)=>{sel.replaceChildren(new Option(all,""));rs.forEach(r=>sel.appendChild(new Option(r.name+(r.is_active===false?" (inactive)":""),r.id)))};
+ opt($("fc"),"All courses",lk.courses);opt($("fk"),"All issue types",lk.cats);opt($("ft"),"All statuses",lk.sts);
+ $("fy").replaceChildren(new Option("All years",""));for(let y=2020;y<=2040;y++)$("fy").appendChild(new Option(y,y))}
+document.querySelectorAll("nav [data-t]").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function tab(t){["overview","cases","courses","cats","site","audit","students"].forEach(x=>$("v-"+x).hidden=x!==t);
+ document.querySelectorAll("nav [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+ if(t==="overview")overview();if(t==="cases")loadCases();if(t==="courses")courseBatches();if(t==="cats")manage("issue_categories","v-cats","Issue types");if(t==="site")website();if(t==="audit")auditLog();if(t==="students")studentAccounts()}
+
+async function statsFallback(){try{const [c,cs]=await Promise.all([db.from("v_cases_full").select("course_name,affected_level,affected_semester,status_name,index_number,batch_label").limit(5000),db.from("courses").select("id,is_active")]);
+ if(c.error||cs.error)return null;const r=c.data,cnt=f=>r.reduce((o,x)=>{const k=f(x);o[k]=(o[k]||0)+1;return o},{});
+ return{total_cases:r.length,unique_students:new Set(r.map(x=>x.index_number)).size,active_courses:cs.data.filter(x=>x.is_active).length,batches_represented:new Set(r.map(x=>x.batch_label)).size,by_level:cnt(x=>x.affected_level),by_semester:cnt(x=>x.affected_semester||"Not specified"),by_status:cnt(x=>x.status_name),top_courses:Object.entries(cnt(x=>x.course_name)).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([course,cases])=>({course,cases}))}}catch(e){return null}}
+async function overview(){const v=$("v-overview");let {data,error}=await db.rpc("dashboard_stats");
+ if(error||!data){const f=await statsFallback();if(f){data=f;error=null}}
+ if(error||!data)return v.replaceChildren(el("div",{className:"amsg",textContent:"Could not load statistics: "+((error&&error.message)||"no data")}));
+ const st=(l,n)=>el("div",{className:"card stat"},el("b",{textContent:n}),l);
+ const list=(t,o)=>el("div",{className:"card"},el("b",{textContent:t}),...Object.entries(o).map(([k,n])=>el("div",{textContent:k+": "+n})));
+ v.replaceChildren(el("div",{className:"grid"},st("Total cases",data.total_cases),st("Unique students",data.unique_students),st("Active courses",data.active_courses),st("Batches represented",data.batches_represented)),
+  el("div",{className:"grid"},list("Cases by level",data.by_level),list("Cases by semester (1 or 2)",data.by_semester),list("Cases by status",data.by_status),
+  list("Most reported courses",Object.fromEntries(data.top_courses.map(x=>[x.course,x.cases])))));
+ const tc=el("div",{className:"grid"});v.append(tc);
+ typeStats().then(r=>{if(r)tc.replaceChildren(list("Cases by programme type",r.cases),list("Student accounts by programme type",r.accts))})}
+async function typeStats(){try{const [c,X,a]=await Promise.all([db.from("v_cases_full").select("index_number").limit(5000),extrasMap(),db.rpc("admin_list_student_accounts",{p_search:""})]);
+ const tp=i=>(X[String(i).toUpperCase()]||{}).student_type||"Not stated",z=()=>Object.fromEntries(TRANK.map(t=>[t,0])),cs=z(),ac=z();
+ (c.data||[]).forEach(r=>{const k=tp(r.index_number);cs[k]=(cs[k]||0)+1});(a.data||[]).forEach(r=>{const k=tp(r.index_number);ac[k]=(ac[k]||0)+1});
+ return{cases:cs,accts:ac}}catch(e){return null}}
+
+function filt(){let q=db.from("v_cases_full").select("*").order("admission_year").order("intake").order("course_code",{nullsFirst:false}).order("course_name").order("affected_level").order("full_name").limit(2000);
+ const s=$("q").value.replace(/[,()%*]/g,"").trim();if(s&&!typeWord(s))q=q.or("full_name.ilike.%"+s+"%,index_number.ilike.%"+s+"%");
+ if($("fp").value)q=q.eq("programme",$("fp").value);if($("fi").value)q=q.eq("intake",$("fi").value);
+ if($("fc").value)q=q.eq("course_id",$("fc").value);if($("fl").value)q=q.eq("affected_level",$("fl").value);
+ if($("fs").value)q=q.eq("affected_semester",$("fs").value);if($("fk").value)q=q.eq("category_id",$("fk").value);
+ if($("ft").value)q=q.eq("status_id",$("ft").value);return q}
+const TRANK=["Regular","Assess","Top-Up","Not stated"];
+const typeWord=s=>{const k=String(s||"").toLowerCase().replace(/[-\s]/g,"");if(!k)return"";if(k==="notstated"||k==="notchosen")return"Not stated";return TYPES.find(x=>x.toLowerCase().replace("-","")===k)||""};
+async function extrasMap(){const X={};try{const r=await db.rpc("admin_list_student_extras");if(Array.isArray(r.data))r.data.forEach(e=>{X[String(e.index_number).toUpperCase()]=e})}catch(e){}return X}
+const typeCounts=l=>TRANK.map(t=>[t,l.filter(r=>r.student_type===t).length]).filter(x=>x[1]).map(x=>x[0]+" "+x[1]).join(", ");
+async function loadCases(){const {data,error}=await filt();if(error)return note($("cm"),"Could not load cases.");
+ const X=await extrasMap();
+ data.forEach(r=>{const e=X[String(r.index_number).toUpperCase()]||{};r.student_type=e.student_type||"Not stated";if(e.intake_year){r.admission_year=e.intake_year;if(r.batch_label)r.batch_label=String(r.batch_label).replace(/^\d{4}/,e.intake_year)}});
+ data.sort((a,b)=>a.admission_year-b.admission_year||String(a.intake).localeCompare(String(b.intake)));
+ const TF=$("ftype").value||typeWord($("q").value);
+ rows=data.filter(r=>(!$("fy").value||String(r.admission_year)===$("fy").value)&&(!TF||r.student_type===TF));
+ $("cnt").textContent=rows.length+" case(s), "+new Set(rows.map(r=>r.index_number)).size+" unique student(s)";
+ drawRows(rows)}
+function drawRows(list){const wrap=$("tbWrap");wrap.replaceChildren();const by={};list.forEach(r=>{(by[r.batch_label]=by[r.batch_label]||[]).push(r)});
+ Object.keys(by).forEach(bl=>{const rs=by[bl];
+  const ck=r=>(r.course_code?r.course_code+" - ":"")+r.course_name;
+  const ord=[...new Set(rs.map(ck))],TR=r=>{const i=TRANK.indexOf(r.student_type);return i<0?9:i};rs.sort((a,b)=>ord.indexOf(ck(a))-ord.indexOf(ck(b))||TR(a)-TR(b));
+  const t=el("table",{},el("tr",{},...["No.","Student","Index","Type","Level","Contact","Issue","Status","Reference"].map(h=>el("th",{textContent:h}))));let g="",n=0;
+  rs.forEach(r=>{const key=ck(r);if(key!==g){g=key;n=0;const grp=rs.filter(x=>ck(x)===key),ub=el("button",{className:"b g noprint",textContent:"Update all "+grp.length,style:"margin-left:10px;padding:2px 10px"});ub.onclick=e=>{e.stopPropagation();bulkStatus(grp,bl+" | "+key)};t.append(el("tr",{className:"gh"},el("td",{colSpan:9},"Course: "+key+"  ("+grp.length+" student(s): "+typeCounts(grp)+")",ub)))}
+   n++;const tr=el("tr",{className:"r"},...[n,r.full_name,r.index_number,r.student_type||"Not stated","L"+r.affected_level+(r.affected_semester?" S"+r.affected_semester:""),r.contact||"",r.category_name,r.status_name,r.reference_number].map(x=>el("td",{textContent:x})));tr.onclick=()=>detail(r);t.append(tr)});
+  wrap.append(el("section",{className:"batch"},el("h3",{textContent:bl+"  ("+rs.length+" case(s), "+new Set(rs.map(x=>x.index_number)).size+" student(s)) | "+typeCounts(rs)}),el("div",{className:"wrap"},t)))})}
+$("apply").onclick=loadCases;
+function bulkStatus(list,label){
+ if(!me||me.role==="viewer")return note($("cm"),"View-only role.");
+ if(!list.length)return note($("cm"),"No cases to update. Press Search first.");
+ const sel=el("select");lk.sts.filter(x=>x.is_active).forEach(x=>sel.appendChild(new Option(x.name,x.id)));
+ const ta=el("textarea",{placeholder:"Optional internal note added to every case (students never see this)",maxLength:4000,style:"width:100%"}),msg=el("div");
+ const go=el("button",{className:"b",textContent:"Update "+list.length+" case(s)"}),cancel=el("button",{className:"b g",textContent:"Cancel"});
+ const ov=el("div",{className:"noprint",style:"position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px"},
+  el("div",{className:"card",style:"width:min(96vw,520px);max-height:92vh;overflow:auto"},el("h3",{textContent:"Update status for a whole group"}),
+   el("div",{textContent:label+" | "+list.length+" case(s), "+new Set(list.map(x=>x.index_number)).size+" student(s)",style:"font-weight:600;margin-bottom:8px"}),
+   "New status",sel,ta,msg,el("div",{className:"arow"},go,cancel)));
+ cancel.onclick=()=>ov.remove();
+ go.onclick=async()=>{const nm0=sel.selectedOptions[0].text;if(!confirm("Set the status of "+list.length+" case(s) to \""+nm0+"\"?"))return;
+  go.disabled=true;let ok=0,bad=0;const noteText=ta.value.trim();
+  for(let i=0;i<list.length;i+=10){await Promise.all(list.slice(i,i+10).map(async r=>{
+    const {error}=await db.from("cases").update({status_id:sel.value}).eq("id",r.id);
+    if(error){bad++;return}ok++;
+    if(noteText)await db.from("case_notes").insert({case_id:r.id,author_id:me.id,note:noteText})}));
+   note(msg,"Working... "+Math.min(i+10,list.length)+" of "+list.length,true)}
+  note(msg,"Finished: "+ok+" updated"+(bad?", "+bad+" failed (check your role)":"")+".",!bad);
+  go.hidden=true;cancel.textContent="Close";loadCases()};
+ document.body.append(ov)}
+$("bulk").onclick=()=>bulkStatus(rows,"All cases currently shown (use the filters above to choose a course or batch)");
+function pickBatch(title,go){
+ const mk=(first,opts)=>{const x=el("select",{style:"width:100%;margin:4px 0 10px"});x.append(new Option(first,""));opts.forEach(o=>x.append(new Option(o[1],o[0])));return x};
+ const yrs=[...new Set(rows.map(r=>r.admission_year))].sort();
+ const sy=mk("All years",yrs.map(y=>[String(y),"Year "+y])),sp=mk("Both programmes (Nursing and Midwifery)",[["Nursing","Nursing"],["Midwifery","Midwifery"]]),si=mk("Both intakes (January and September)",[["January","January intake"],["September","September intake"]]),sc=mk("All courses (shown course by course)",[]),st=mk("All programme types",[["Regular","Regular"],["Assess","Assess"],["Top-Up","Top-Up"],["Not stated","Not stated"]]);
+ const info=el("div",{style:"margin:6px 0 10px;color:var(--mute)"});
+ const sub=()=>rows.filter(r=>(!sy.value||String(r.admission_year)===sy.value)&&(!sp.value||r.programme===sp.value)&&(!si.value||r.intake===si.value)&&(!st.value||r.student_type===st.value));
+ const fin=()=>sub().filter(r=>!sc.value||r.course_name===sc.value);
+ const sm=el("select",{style:"width:100%;margin:4px 0 10px"});sm.append(new Option("Everyone (choose the filters below)","all"),new Option("One student: all of their reports","one"));
+ const ix=el("input",{type:"text",placeholder:"Student index number, e.g. NMS/2024/101",maxLength:30,autocapitalize:"characters",style:"width:100%;margin:4px 0 10px"});
+ const oneBox=el("div",{hidden:true},"Student index number",ix);
+ const allBox=el("div",{},"Year",sy,"Programme",sp,"Intake",si,"Programme type",st,"Course",sc);
+ const cnt=()=>{info.textContent=sm.value==="one"?"Every report of this student, from all batches, will be included.":(rows.length?fin().length+" case(s) will be included.":"Nothing to export yet. Press Search first.")};
+ const fillC=()=>{const cur=sc.value,cs=[...new Set(sub().map(r=>r.course_name))].sort();sc.replaceChildren(new Option("All courses (shown course by course)",""));cs.forEach(c=>sc.append(new Option(c,c)));if(cs.includes(cur))sc.value=cur;cnt()};
+ sy.onchange=fillC;sp.onchange=fillC;si.onchange=fillC;st.onchange=fillC;sc.onchange=cnt;fillC();
+ sm.onchange=()=>{oneBox.hidden=sm.value!=="one";allBox.hidden=sm.value==="one";cnt();if(sm.value==="one")ix.focus()};
+ const ok=el("button",{className:"b",textContent:title}),no=el("button",{className:"b g",textContent:"Cancel"});
+ const ov=el("div",{className:"noprint",id:"batchDlg",style:"position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50"},
+  el("div",{className:"card",style:"width:min(92vw,400px);max-height:92vh;overflow:auto"},el("h3",{textContent:"What do you want?"}),"Download",sm,oneBox,allBox,info,el("div",{className:"arow"},ok,no)));
+ no.onclick=()=>ov.remove();
+ ix.addEventListener("keydown",e=>{if(e.key==="Enter")ok.click()});
+ ok.onclick=async()=>{
+  if(sm.value==="one"){const idx=ix.value.trim().toUpperCase();
+   if(!/^[A-Z0-9\/-]{4,30}$/.test(idx)){info.textContent="Please enter a valid index number.";return}
+   ok.disabled=true;info.textContent="Searching...";
+   const {data,error}=await db.from("v_cases_full").select("*").eq("index_number",idx).order("admission_year").order("intake").order("course_code",{nullsFirst:false}).order("course_name").order("affected_level").limit(2000);
+   ok.disabled=false;
+   if(error){info.textContent="Could not search. Please try again.";return}
+   if(!data||!data.length){info.textContent="No reports found for index number "+idx+".";return}
+   const X=await extrasMap();
+   data.forEach(r=>{const e=X[String(r.index_number).toUpperCase()]||{};r.student_type=e.student_type||"Not stated";if(e.intake_year){r.admission_year=e.intake_year;if(r.batch_label)r.batch_label=String(r.batch_label).replace(/^\d{4}/,e.intake_year)}});
+   ov.remove();go(data,"Student "+idx);return}
+  const f=fin();if(!f.length){cnt();return}
+  const lab=[sy.value||"All years",sp.value||"Both programmes",si.value||"Both intakes",st.value||"All types",sc.value||"All courses"].join(" ");ov.remove();go(f,lab)};
+ document.body.append(ov)}
+
+$("prt").onclick=()=>pickBatch("Print / Save as PDF",(sub,lab)=>{const f=[["fy","Year"],["fp","Programme"],["fi","Intake"],["ftype","Type"],["fc","Course"],["fl","Level"],["fs","Semester"],["fk","Issue"],["ft","Status"]].filter(([i])=>$(i).value).map(([i,l])=>l+": "+$(i).selectedOptions[0].text).join(", ")||"None";
+ $("ph").replaceChildren(el("h2",{textContent:"EXAMINATION ISSUES REPORT"}),el("div",{textContent:"Batch: "+lab+" | Other filters: "+f+" | Generated: "+new Date().toLocaleString()+" | "+sub.length+" case(s)"}));
+ drawRows(sub);const back=()=>{drawRows(rows);$("ph").replaceChildren();window.removeEventListener("afterprint",back)};window.addEventListener("afterprint",back);window.print()});
+$("xls").onclick=()=>pickBatch("Download Excel",runXls);
+async function runXls(rows,lab){if(!rows.length)return note($("cm"),"No cases to export.");
+ const {error}=await db.rpc("log_export",{p_description:"Excel: "+rows.length+" rows"});if(error)return note($("cm"),"Your role may not export records.");
+ if(typeof XLSX==="undefined")return note($("cm"),"The Excel tool did not load. Use Export CSV instead.");
+ const H=["No.","Student name","Index number","Programme type","Level","Semester","Contact","Issue","Status","Reference","Submitted"];
+ const ck=r=>(r.course_code?r.course_code+" - ":"")+r.course_name;
+ const wb=XLSX.utils.book_new(),by={};rows.forEach(r=>{(by[r.batch_label]=by[r.batch_label]||[]).push(r)});
+ Object.keys(by).forEach(k=>{const aoa=[["EXAMINATION ISSUES REPORT - "+k],["Filter: "+lab+"   |   Generated: "+new Date().toLocaleString()],[]],cs={};
+  by[k].forEach(r=>{(cs[ck(r)]=cs[ck(r)]||[]).push(r)});
+  Object.keys(cs).sort().forEach(c=>{const L=cs[c].slice().sort((a,b)=>TRANK.indexOf(a.student_type)-TRANK.indexOf(b.student_type)||a.affected_level-b.affected_level||String(a.full_name).localeCompare(String(b.full_name)));
+   aoa.push(["COURSE: "+c+"   ("+L.length+" student(s): "+typeCounts(L)+")"]);aoa.push(H);
+   L.forEach((r,i)=>aoa.push([i+1,r.full_name,r.index_number,r.student_type||"Not stated",r.affected_level,r.affected_semester||"",r.contact||"",r.category_name,r.status_name,r.reference_number,r.created_at]));aoa.push([])});
+  const ws=XLSX.utils.aoa_to_sheet(aoa);ws["!cols"]=[6,26,16,15,8,9,16,32,22,16,22].map(w=>({wch:w}));
+  XLSX.utils.book_append_sheet(wb,ws,(by[k][0].admission_year+" "+by[k][0].programme+(by[k][0].programme_type&&by[k][0].programme_type!=="Regular"?" "+by[k][0].programme_type:"")+" "+by[k][0].intake).slice(0,31))});
+ XLSX.writeFile(wb,"exam-issues-"+lab.replace(/[^A-Za-z0-9]+/g,"-")+"-"+new Date().toISOString().slice(0,10)+".xlsx");note($("cm"),"Excel file downloaded: "+lab+".",true)}
+$("csv").onclick=()=>pickBatch("Download CSV",runCsv);
+async function runCsv(rows,lab){const {error}=await db.rpc("log_export",{p_description:"CSV: "+rows.length+" rows"});
+ if(error)return note($("cm"),"Your role may not export records.");
+ const safe=v=>{v=String(v??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const H=["Reference","Name","Index","Programme type","Admission year","Intake","Course","Current level","Affected level","Semester","Issue","Status","Contact","Submitted"];
+ const L=[H.map(safe).join(",")].concat(rows.map(r=>[r.reference_number,r.full_name,r.index_number,r.student_type||"Not stated",r.admission_year,r.intake,r.course_name,r.current_level,r.affected_level,r.affected_semester,r.category_name,r.status_name,r.contact||"",r.created_at].map(safe).join(",")));
+ const a=el("a",{href:URL.createObjectURL(new Blob([L.join("\n")],{type:"text/csv"})),download:"exam-issues-"+lab.replace(/[^A-Za-z0-9]+/g,"-")+"-"+new Date().toISOString().slice(0,10)+".csv"});a.click()}
+
+async function detail(r){const d=$("detail");d.hidden=false;d.scrollIntoView();
+ const [n,h,docs]=await Promise.all([db.from("case_notes").select("note,created_at").eq("case_id",r.id).order("created_at"),
+  db.from("case_status_history").select("new_status_id,changed_at").eq("case_id",r.id).order("changed_at"),
+  db.from("case_documents").select("storage_path,original_name").eq("case_id",r.id)]);
+ const sel=el("select");lk.sts.filter(s=>s.is_active).forEach(s=>sel.appendChild(new Option(s.name,s.id)));sel.value=r.status_id;
+ const ub=el("button",{className:"b",textContent:"Update status"});ub.onclick=async()=>{if(!me||me.role==="viewer")return note(m,"View-only role.");
+  const {error}=await db.from("cases").update({status_id:sel.value}).eq("id",r.id);note(m,error?"Update failed.":"Status updated.",!error);if(!error)loadCases()};
+ const ta=el("textarea",{placeholder:"Internal note (students never see this)",maxLength:4000,style:"width:100%"});
+ const nb=el("button",{className:"b",textContent:"Add note"});nb.onclick=async()=>{if(!ta.value.trim())return;
+  const {error}=await db.from("case_notes").insert({case_id:r.id,author_id:me.id,note:ta.value.trim()});if(error)return note(m,"Could not save note.");detail(r)};
+ const m=el("div"),dl=el("div");
+ const del=el("button",{className:"b g",textContent:"Delete report",style:"color:var(--bad);border-color:var(--bad)"});
+ del.onclick=async()=>{if(!confirm("Permanently delete report "+r.reference_number+" for "+r.full_name+"? This cannot be undone."))return;
+  const paths=(docs.data||[]).map(x=>x.storage_path);if(paths.length)await db.storage.from("case-documents").remove(paths);
+  const {data,error}=await db.rpc("admin_delete_case",{p_case_id:r.id});
+  if(error||(data&&data.status!=="ok"))return note(m,"Could not delete (check your role).");
+  d.hidden=true;note($("cm"),"Report deleted.",true);loadCases()};
+ (docs.data||[]).forEach(async x=>{const {data}=await db.storage.from("case-documents").createSignedUrl(x.storage_path,300);
+  if(data)dl.append(el("div",{},el("a",{href:data.signedUrl,target:"_blank",rel:"noopener",textContent:x.original_name})))});
+ d.replaceChildren(el("h3",{textContent:r.reference_number+" | "+r.full_name+" ("+r.index_number+")"}),
+  el("div",{textContent:r.batch_label+" | "+r.course_name+" | Level "+r.affected_level+", Semester "+r.affected_semester+(r.current_level?" (current level "+r.current_level+")":"")}),
+  el("div",{textContent:"Programme type: "+(r.student_type||"Not stated"),style:"font-weight:600"}),el("div",{textContent:"Issue: "+r.category_name+(r.other_explanation?" - "+r.other_explanation:"")}),el("div",{textContent:"Contact: "+(r.contact||"not given"),style:"font-weight:600;margin:6px 0"}),...(r.description?[el("p",{textContent:r.description})]:[]),
+  el("b",{textContent:"Documents"}),dl,el("div",{className:"arow"},sel,ub,...(me.role==="viewer"?[]:[del])),m,
+  el("b",{textContent:"Status history"}),...(h.data||[]).map(x=>el("div",{textContent:new Date(x.changed_at).toLocaleString()+": "+nm(lk.sts,x.new_status_id)})),
+  el("b",{textContent:"Internal notes"}),...(n.data||[]).map(x=>el("div",{textContent:new Date(x.created_at).toLocaleString()+": "+x.note})),ta,nb)}
+
+async function manage(table,viewId,title){const v=$(viewId);const {data,error}=await db.from(table).select("*").order("name");
+ if(error)return v.replaceChildren(el("div",{className:"amsg",textContent:"Could not load."}));
+ const m=el("div"),add=el("input",{type:"text",placeholder:"New name",maxLength:150}),srch=el("input",{type:"text",placeholder:"Search"});
+ const oth=table==="issue_categories"?el("input",{type:"checkbox"}):null;
+ const ab=el("button",{className:"b",textContent:"Add"});ab.onclick=async()=>{const n=add.value.trim();if(n.length<2)return note(m,"Enter a name.");
+  const rec={name:n};if(oth)rec.requires_explanation=oth.checked;const {error}=await db.from(table).insert(rec);
+  if(error)return note(m,error.code==="23505"?"That name already exists.":"Could not add (check your role).");await lookups();manage(table,viewId,title)};
+ const list=el("div");const draw=()=>{list.replaceChildren();data.filter(x=>x.name.toLowerCase().includes(srch.value.toLowerCase())).forEach(x=>{
+  const i=el("input",{type:"text",value:x.name,maxLength:150});
+  const sv=el("button",{className:"b g",textContent:"Rename"});sv.onclick=async()=>{if(i.value.trim()===x.name||!confirm("Rename \""+x.name+"\" to \""+i.value.trim()+"\"? Past cases will show the new name."))return;
+   const {error}=await db.from(table).update({name:i.value.trim()}).eq("id",x.id);note(m,error?"Could not rename (duplicate or permission).":"Renamed.",!error);if(!error){await lookups();manage(table,viewId,title)}};
+  const tg=el("button",{className:"b g",textContent:x.is_active?"Deactivate":"Activate"});tg.onclick=async()=>{
+   if(!confirm((x.is_active?"Deactivate ":"Activate ")+x.name+"? Existing cases are kept."))return;
+   const {error}=await db.from(table).update({is_active:!x.is_active}).eq("id",x.id);note(m,error?"Permission denied.":"Saved.",!error);if(!error){await lookups();manage(table,viewId,title)}};
+  list.append(el("div",{className:"arow"+(x.is_active?"":" off")},i,sv,tg))})};
+ srch.oninput=draw;draw();
+ v.replaceChildren(el("div",{className:"card"},el("h3",{textContent:title}),el("div",{className:"arow"},add,...(oth?[oth,el("small",{textContent:"needs explanation"})]:[]),ab),m,srch,list))}
+let cfg = {max_upload_mb: 5, allowed_mime_types: ["image/jpeg","image/png","application/pdf"], max_files_per_case: 3};
+let categories = [], courseRows = [], formOpened = Date.now();
+function buildCourses(rows){const L=$("courseList");L.replaceChildren();
+ rows.forEach(c=>{const cb=el("input",{type:"checkbox",value:c.id});
+  const sel=el("select");sel.appendChild(new Option("What is the problem?",""));categories.forEach(k=>sel.appendChild(new Option(k.name,k.id)));
+  const more=el("div",{className:"more",hidden:true},sel);
+  cb.onchange=()=>{more.hidden=!cb.checked};
+  L.append(el("div",{className:"ci"},el("label",{},cb,c.name),more));
+  c._cb=cb;c._sel=sel})}
+const sel3=()=>({y:$("year").value,p:$("programme").value,i:$("intake").value,l:$("affLevel").value});
+const batchType=()=>{const t=SES&&SES.extras&&SES.extras.student_type;return t==="Assess"?"Access":(t==="Top-Up"?"Top-Up":"Regular")};
+async function loadGroup(){const {y,p,i,l}=sel3();courseRows=[];$("courseList").replaceChildren();const m=$("courseMsg");m.hidden=false;m.className="msg warn";
+ if(!y||!p||!i||!l){m.textContent="Select your year, programme, intake and level to see your courses.";return}
+ m.textContent="Loading your courses...";
+ const {data,error}=await db.rpc("get_courses",Object.assign({p_year:+y,p_programme:p,p_intake:i,p_level:+l},batchType()!=="Regular"?{p_type:batchType()}:{}));
+ const n=sel3();if(n.y!==y||n.p!==p||n.i!==i||n.l!==l)return;
+ if(error){m.className="msg bad";m.textContent="Could not load courses ("+error.message+"). Please refresh and try again.";return}
+ if(!data||!data.length){m.textContent="Courses for the "+y+" "+p+" "+i+" Intake"+(batchType()!=="Regular"?" ("+batchType()+")":"")+", Level "+l+" are not yet available. Please check again later or contact your department.";return}
+ m.hidden=true;courseRows=data.map(r=>({id:r.assignment_id,name:(r.code?r.code+" - ":"")+r.name+(r.semester?" (Semester "+r.semester+")":"")}));buildCourses(courseRows)}
+const chain=()=>{const y=$("year").value,p=$("programme").value,i=$("intake").value;$("programme").disabled=!y;$("intake").disabled=!(y&&p);$("affLevel").disabled=!(y&&p&&i);loadGroup()};
+$("year").onchange=chain;$("programme").onchange=chain;$("intake").onchange=chain;$("affLevel").onchange=loadGroup;
+function pickedItems(){return courseRows.filter(c=>c._cb&&c._cb.checked).map(c=>({assignment_id:c.id,category_id:c._sel.value}))}
+const EXT = {"image/jpeg":"jpg","image/png":"png","application/pdf":"pdf"};
+
+function say(el, text, kind){ el.replaceChildren(); if(!text) return; const d=document.createElement("div"); d.className="msg "+kind; d.textContent=text; el.appendChild(d); }
+function fill(sel, rows, label){ sel.replaceChildren(new Option(label,"")); rows.forEach(r=>sel.appendChild(new Option(r.name,r.id))); }
+
+async function init(){
+  const y=$("year"); y.appendChild(new Option("Select",""));
+  for(let i=2023;i<=2040;i++) y.appendChild(new Option(i,i));
+  const ry=$("rYear"); ry.appendChild(new Option("Select","")); for(let i=2023;i<=2040;i++) ry.appendChild(new Option(i,i));
+  if(SUPABASE_URL.startsWith("PASTE")){ say($("loadErr"),"Set SUPABASE_URL and SUPABASE_ANON_KEY at the top of the script first.","bad"); $("loadErr").hidden=false; return; }
+  try{
+    const [k, s] = await Promise.all([
+      db.from("issue_categories").select("id,name,requires_explanation,sort_order").eq("is_active",true).order("sort_order"),
+      db.from("site_settings").select("key,value").eq("is_public",true).not("key","like","bg_image_*").neq("key","hero_image")
+    ]);
+    if(k.error||s.error) throw (k.error||s.error);
+    categories = k.data;
+    s.data.forEach(r=>{ cfg[r.key]=r.value; });
+    if(cfg.site_title) document.title=cfg.site_title;
+    setTimeout(loadSlides,1500);
+    if(cfg.welcome_title) $("siteTitle").textContent=cfg.welcome_title;
+    if(cfg.welcome_message) $("welcomeMsg").textContent=cfg.welcome_message;
+    if(cfg.reporting_instructions) $("instructions").textContent=cfg.reporting_instructions;
+    if(cfg.tracking_enabled===false) $("tabTrack").hidden=true;
+  }catch(e){ say($("loadErr"),"Could not load the form. Please refresh and try again.","bad"); $("loadErr").hidden=false; }
+}
+
+// ---------- student accounts ----------
+let SES=null,afterLogin="report",regOpened=Date.now();const TKEY="xst";
+const tokGet=()=>{try{return localStorage.getItem(TKEY)||""}catch(e){return ""}};
+const tokSet=t=>{try{t?localStorage.setItem(TKEY,t):localStorage.removeItem(TKEY)}catch(e){}};
+const TYPES=["Regular","Assess","Top-Up"];
+const typeSuffix=()=>{const t=SES&&SES.extras&&SES.extras.student_type;return t?" ("+t+" student)":""};
+const PKEY="xpt";
+const pendGet=()=>{try{const o=JSON.parse(localStorage.getItem(PKEY));return o&&o.i&&TYPES.includes(o.t)?o:null}catch(e){return null}};
+const pendSet=(i,t)=>{try{t?localStorage.setItem(PKEY,JSON.stringify({i:String(i).toUpperCase(),t})):localStorage.removeItem(PKEY)}catch(e){}};
+const pendMine=()=>{const o=pendGet();return o&&SES&&SES.profile&&String(SES.profile.index_number).toUpperCase()===o.i?o.t:""};
+function refreshWho(){if(!SES)return;const p=SES.profile;$("whoAmI").textContent="Reporting as "+p.full_name+" ("+p.index_number+"), "+p.year+" "+p.programme+" "+p.intake+" Intake"+typeSuffix();if($("affLevel").value)loadGroup()}
+function syncType(){const t=SES&&SES.extras&&SES.extras.student_type,pd=t?"":pendMine();$("stType").value=t||pd||"";$("typeNote").textContent=t?"":(pd?"Your programme type ("+pd+") is not saved yet. Press Save.":"Please choose your programme type (Regular, Assess or Top-Up) and press Save.")}
+async function getExtras(t){try{const {data}=await db.rpc("student_get_extras",{p_token:t});return data&&data.status==="ok"?data:{}}catch(e){return{}}}
+async function saveType(token,v){try{const {data,error}=await db.rpc("student_set_type",{p_token:token,p_type:v});if(error)return{ok:false,msg:error.message};if(!data||data.status!=="ok")return{ok:false,msg:(data&&data.message)||"not saved"};return{ok:true}}catch(e){return{ok:false,msg:String(e&&e.message||e)}}}
+async function flushPending(){try{const v=pendMine();if(!v)return;if(SES.extras&&SES.extras.student_type){pendSet("","");return}const r=await saveType(SES.token,v);if(r.ok){SES.extras=Object.assign({},SES.extras,{student_type:v});pendSet("","");syncType();refreshWho()}}catch(e){}}
+const withExtras=(p,x)=>x&&x.intake_year?Object.assign({},p,{year:+x.intake_year}):p;
+function applyProfile(p){$("year").value=String(p.year);$("programme").value=p.programme;$("intake").value=p.intake;
+ $("whoAmI").textContent="Reporting as "+p.full_name+" ("+p.index_number+"), "+p.year+" "+p.programme+" "+p.intake+" Intake"+typeSuffix();
+ $("acctWho").textContent=p.full_name+" ("+p.index_number+")";$("ctaLogin").textContent="My account";syncType();chain()}
+async function restoreSession(){if(SES)return;const t=tokGet();if(!t)return;const {data}=await db.rpc("student_me",{p_token:t});
+ if(data&&data.status==="ok"){const x=await getExtras(t),pr=withExtras(data.profile,x);SES={token:t,profile:pr,extras:x};applyProfile(pr);flushPending()}else tokSet("")}
+function views(w){["reportView","mineView","trackView"].forEach(id=>$(id).hidden=true);$("authBox").hidden=true;$(w+"View").hidden=false;
+ ["Report","Mine","Track"].forEach(n=>$("tab"+n).classList.toggle("on",n.toLowerCase()===w));$("acctBar").hidden=!SES}
+function ptab(w,quiet){if(w===true)w="report";if(w===false)w="track";
+ if((w==="report"||w==="mine")&&!SES){afterLogin=w;["reportView","mineView","trackView"].forEach(id=>$(id).hidden=true);$("acctBar").hidden=true;if(quiet)$("authBox").hidden=false;else{$("authBox").hidden=true;showAuthPop()}
+  ["Report","Mine","Track"].forEach(n=>$("tab"+n).classList.remove("on"));regOpened=Date.now();return}
+ views(w);if(w==="mine")loadMine()}
+$("tabReport").onclick=()=>ptab("report");$("tabMine").onclick=()=>ptab("mine");$("tabTrack").onclick=()=>ptab("track");
+$("aLogin").onclick=()=>{$("loginF").hidden=false;$("regF").hidden=true;$("aLogin").classList.add("on");$("aReg").classList.remove("on")};
+$("aReg").onclick=()=>{$("loginF").hidden=true;$("regF").hidden=false;$("aReg").classList.add("on");$("aLogin").classList.remove("on");regOpened=Date.now()};
+async function loginOk(d){$("aLogin").click();tokSet(d.token);let pf=d.profile;
+ if(!pf){const r=await db.rpc("student_me",{p_token:d.token});pf=r.data&&r.data.profile}
+ if(!pf)throw new Error("Your account was created, but your profile could not be loaded. Please log in with your student ID and password.");
+ const x=await getExtras(d.token),pr=withExtras(pf,x);SES={token:d.token,profile:pr,extras:x};applyProfile(pr);await flushPending();formOpened=Date.now();$("doneCard").hidden=true;$("formCard").hidden=false;ptab(afterLogin||"report")}
+$("loginF").addEventListener("submit",async e=>{e.preventDefault();const m=$("lMsg"),btn=$("lBtn");say(m,"");
+ if(!$("lId").value.trim()||!$("lPw").value){say(m,"Enter your student ID and password.","bad");return}
+ btn.disabled=true;try{const {data,error}=await db.rpc("student_login",{p_index:$("lId").value.trim(),p_password:$("lPw").value,p_hp:$("lHp").value});if(error)throw error;
+  if(!data||data.status!=="ok"){say(m,(data&&data.message)||"Could not log in.","bad");return}$("lPw").value="";await loginOk(data)}catch(err){say(m,"Could not log in: "+(err&&err.message?err.message:"network problem")+". Please try again.","bad")}finally{btn.disabled=false}});
+$("regF").addEventListener("submit",async e=>{e.preventDefault();const m=$("rMsg"),btn=$("rBtn");say(m,"");
+ for(const id of ["rId","rName","rYear","rProg","rInt","rType","rPhone","rPw","rPw2"]){if(!$(id).value.trim()){say(m,"Please complete every box.","bad");$(id).focus();return}}
+ if(!/^\+?[0-9 ()-]{7,20}$/.test($("rPhone").value.trim())){say(m,"Please enter a valid phone number.","bad");return}
+ if($("rPw").value!==$("rPw2").value){say(m,"The two passwords are not the same.","bad");return}
+ if($("rPw").value.length<8||!/[A-Za-z]/.test($("rPw").value)||!/[0-9]/.test($("rPw").value)){say(m,"Password must be 8 or more characters with letters and numbers.","bad");return}
+ const idv=$("rId").value.trim(),typ=$("rType").value;
+ btn.disabled=true;try{const base={p_index:idv,p_name:$("rName").value.trim().replace(/\s+/g," "),p_year:+$("rYear").value,p_programme:$("rProg").value,p_intake:$("rInt").value,p_contact:$("rPhone").value.trim(),p_password:$("rPw").value,p_hp:$("rHp").value,p_elapsed_ms:Math.min(Date.now()-regOpened,2000000)};
+  let {data,error}=await db.rpc("student_register",Object.assign({},base,{p_student_type:typ}));
+  if(error&&(error.code==="PGRST202"||/schema cache|could not find the function/i.test(error.message||""))){({data,error}=await db.rpc("student_register",base))}
+  if(error&&(error.code==="PGRST203"||/best candidate/i.test(error.message||""))){say(m,"Sign-up is being repaired by the department. Please try again later.","bad");return}
+  if(error){say(m,"Could not create the account: "+(error.message||"database error")+(error.code?" ("+error.code+")":"")+". If this keeps happening, tell the department.","bad");return}
+  if(!data||data.status!=="ok"||!data.token){say(m,(data&&data.message)||"Could not create the account. Please check your details and try again.","bad");return}
+  $("rPw").value="";$("rPw2").value="";pendSet(idv,typ);
+  const r=await saveType(data.token,typ);if(r.ok)pendSet("","");
+  await loginOk(data);
+  if(!r.ok)say($("acctMsg"),"Your account is ready, but your programme type could not be saved yet ("+r.msg+"). Choose it above and press Save.","warn")}
+ catch(err){say(m,"Could not finish creating the account: "+(err&&err.message?err.message:"network problem")+".","bad")}finally{btn.disabled=false}});
+$("logoutBtn").onclick=async()=>{const t=SES&&SES.token;SES=null;tokSet("");$("pwBox").hidden=true;$("ctaLogin").textContent="Student login / Create account";courseRows=[];$("courseList").replaceChildren();$("whoAmI").textContent="";$("stType").value="";
+ if(t)await db.rpc("student_logout",{p_token:t});$("aLogin").click();ptab("report",true)};
+$("chgPw").onclick=()=>{$("pwBox").hidden=!$("pwBox").hidden};
+$("typeBtn").onclick=async()=>{const m=$("acctMsg"),v=$("stType").value;if(!SES)return;
+ if(!TYPES.includes(v)){say(m,"Choose Regular, Assess or Top-Up first.","bad");return}
+ const {data,error}=await db.rpc("student_set_type",{p_token:SES.token,p_type:v});
+ if(error||!data||data.status!=="ok"){say(m,(data&&data.message)||(error?"Could not save your programme type: "+error.message:"Could not save your programme type. Please try again."),"bad");return}
+ SES.extras=Object.assign({},SES.extras,{student_type:v});pendSet("","");syncType();const p=SES.profile;
+ $("whoAmI").textContent="Reporting as "+p.full_name+" ("+p.index_number+"), "+p.year+" "+p.programme+" "+p.intake+" Intake"+typeSuffix();
+ say(m,"Programme type saved: "+v+".","ok");if($("affLevel").value)loadGroup()};
+$("pwBtn").onclick=async()=>{const m=$("acctMsg");const {data,error}=await db.rpc("student_change_password",{p_token:SES.token,p_old:$("oldPw").value,p_new:$("newPw").value});
+ if(error||!data||data.status!=="ok"){say(m,(data&&data.message)||"Could not change the password.","bad");return}$("oldPw").value="";$("newPw").value="";$("pwBox").hidden=true;say(m,"Password changed.","ok")};
+async function loadMine(){const box=$("mineList");box.replaceChildren(el("div",{textContent:"Loading...",style:"color:var(--mute)"}));
+ const {data,error}=await db.rpc("student_my_reports",{p_token:SES.token});
+ if(error||!data||data.status!=="ok"){tokSet("");SES=null;ptab("report");return}
+ if(!data.reports.length){box.replaceChildren(el("div",{textContent:"You have not submitted any reports yet.",style:"color:var(--mute)"}));return}
+ const t=el("table",{},el("tr",{},...["Reference","Course","Level","Problem","Status","Submitted"].map(h=>el("th",{textContent:h}))));
+ data.reports.forEach(r=>t.append(el("tr",{},...[r.reference,r.course,"L"+r.level+(r.semester?" S"+r.semester:""),r.issue,r.status,new Date(r.submitted).toLocaleDateString()].map(x=>el("td",{textContent:x})))));
+ box.replaceChildren(el("div",{className:"wrap"},t))}
+
+async function send(confirmDup){
+  const btn=$("submitBtn"); btn.disabled=true; btn.textContent="Submitting...";
+  try{
+    const {data,error}=await db.rpc("submit_report",{
+      p_token:SES?SES.token:"",
+      p_level:+$("affLevel").value, p_items:pickedItems(),
+      p_confirm_duplicate:confirmDup, p_hp:$("hp").value, p_elapsed_ms:Math.min(Date.now()-formOpened,2000000)
+    });
+    if(error) throw error;
+    if(data.status==="duplicate_warning"){
+      const box=$("formMsg"); const cn=(courseRows.find(x=>x.id===data.assignment_id)||{}).name; say(box, data.message+(cn?" ("+cn+")":"")+" If this is a DIFFERENT problem, press the button below to submit it anyway.","warn");
+      const b=document.createElement("button"); b.type="button"; b.className="sec"; b.textContent="Yes, this is a different problem. Submit anyway.";
+      b.onclick=()=>send(true); box.appendChild(b); return;
+    }
+    if(data.status==="login_required"){ tokSet(""); SES=null; ptab("report"); return; }
+    if(data.status!=="ok"){ say($("formMsg"),data.message||"Could not submit.","bad"); return; }
+    $("refOut").replaceChildren(...data.cases.map(x=>el("div",{textContent:((courseRows.find(c=>c.id===x.assignment_id)||{}).name||"Course")+": "+x.reference_number})));
+    $("formCard").hidden=true; $("doneCard").hidden=false; window.scrollTo(0,0);
+  }catch(e){ say($("formMsg"),"Something went wrong. Please try again.","bad"); }
+  finally{ btn.disabled=false; btn.textContent="Submit report"; }
+}
+
+$("f").addEventListener("submit",e=>{
+  e.preventDefault(); say($("formMsg"),"");
+  const req=["affLevel"];
+  for(const id of req){ if(!$(id).value.trim()){ say($("formMsg"),"Please complete all required fields.","bad"); $(id).focus(); return; } }
+  const it=pickedItems();
+  if(!it.length){ say($("formMsg"),"Please tick at least one course.","bad"); return; }
+  if(it.length>12){ say($("formMsg"),"Please select at most 12 courses at a time.","bad"); return; }
+  for(const x of it){ const k=categories.find(y=>y.id===x.category_id);
+    if(!k){ say($("formMsg"),"Please choose the problem for every ticked course.","bad"); return; }
+  }
+  send(false);
+});
+
+$("copyBtn").onclick=async()=>{ try{ await navigator.clipboard.writeText($("refOut").innerText); $("copyBtn").textContent="Copied"; }catch(e){} };
+$("againBtn").onclick=()=>{ formOpened=Date.now(); courseRows.forEach(c=>{c._cb.checked=false;c._cb.onchange();c._sel.value=""}); say($("formMsg"),""); $("doneCard").hidden=true; $("formCard").hidden=false; $("copyBtn").textContent="Copy reference"; };
+
+$("trackBtn").onclick=async()=>{
+  const out=$("trackOut"); const ref=$("trackRef").value.trim();
+  if(!ref){ say(out,"Enter your reference number.","bad"); return; }
+  $("trackBtn").disabled=true;
+  try{
+    const {data,error}=await db.rpc("track_case",{p_reference:ref}); if(error) throw error;
+    if(data.status!=="ok"){ say(out,data.message,"bad"); return; }
+    const d=t=>new Date(t).toLocaleDateString();
+    say(out,"Status: "+data.case_status+" | "+data.course+", Level "+data.level+", Semester "+data.semester+" | Submitted "+d(data.submitted)+" | Last update "+d(data.last_updated),"ok");
+  }catch(e){ say(out,"Could not check right now. Please try again.","bad"); }
+  finally{ $("trackBtn").disabled=false; }
+};
+
+
+async function loadTeam(){let r=await db.from("team_members").select("id,role_title,full_name,photo,message").eq("is_active",true).order("sort_order");
+ if(r.error)r=await db.from("team_members").select("id,role_title,full_name,photo").eq("is_active",true).order("sort_order");
+ const data=r.data;const g=$("teamGrid");if(!g)return;g.replaceChildren();
+ (data||[]).forEach(x=>{const n=x.full_name||x.role_title;
+  const p=x.photo?el("img",{src:x.photo,alt:n,className:"av"}):el("div",{className:"av",textContent:n.charAt(0).toUpperCase()});
+  g.append(el("div",{className:"tm"},p,el("strong",{textContent:x.full_name||"To be announced"}),el("small",{textContent:x.role_title}),...(x.message?[el("em",{textContent:"\u201C"+x.message+"\u201D"})]:[])))});
+ $("teamCard").hidden=!(data&&data.length)}
+
+// ---------- website contacts (edited by the admin, stored in the database) ----------
+const CKINDS=[["phone","Phone"],["whatsapp","WhatsApp"],["email","Email"],["address","Address / office"],["link","Website / social link"],["other","Other text"]];
+let CONTACTS=[];
+function contactHref(c){const v=String(c.value||"").trim();
+ if(c.kind==="phone"){const n=v.replace(/[^\d+]/g,"");return n?"tel:"+n:null}
+ if(c.kind==="whatsapp"){const n=waNumber(v);return n?"https://wa.me/"+n:null}
+ if(c.kind==="email")return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v)?"mailto:"+v:null;
+ if(c.kind==="link")return /^https:\/\/[^\s<>"]+$/i.test(v)?v:null;
+ return null}
+function contactNode(c,withLabel){const h=contactHref(c),ext=/^https?:/.test(h||"");
+ return h?el("a",{href:h,textContent:withLabel?c.value+" ("+c.label+")":c.value,style:"font-weight:700",...(ext?{target:"_blank",rel:"noopener noreferrer"}:{})}):el("span",{textContent:c.value,style:"font-weight:700"})}
+function renderContacts(){
+ const list=$("contactList");list.replaceChildren();
+ CONTACTS.filter(c=>String(c.value||"").trim()).forEach(c=>{
+  const kn=(CKINDS.find(k=>k[0]===c.kind)||[0,"Contact"])[1];
+  list.append(el("div",{},el("small",{textContent:c.label||kn}),el("br"),contactNode(c,false)))});
+ $("contactCard").hidden=!list.children.length;
+ const help=CONTACTS.filter(c=>c.help_contact&&String(c.value||"").trim()),fb=$("forgotBox");
+ if(help.length){const parts=[];help.forEach((c,i)=>{if(i)parts.push(" / ");parts.push(contactNode(c,!!c.label))});
+  fb.replaceChildren(el("b",{textContent:"Forgot your password?"}),el("br"),"Contact your course rep and pay ",el("b",{textContent:"10 cedis"}),", or contact ",...parts,".")}}
+async function loadContacts(){try{const r=await db.from("site_contacts").select("id,kind,label,value,help_contact,sort_order").eq("is_active",true).order("sort_order");
+ if(r.error||!r.data||!r.data.length)return;CONTACTS=r.data;renderContacts()}catch(e){}}
+function contactValid(kind,v){v=v.trim();
+ if(!v)return"Type the contact details first.";
+ if(kind==="phone"&&!/^\+?[0-9 ()-]{7,20}$/.test(v))return"Enter a valid phone number, e.g. 0241234567.";
+ if(kind==="whatsapp"&&!waNumber(v))return"Enter a valid WhatsApp number, e.g. 0241234567 or +233241234567.";
+ if(kind==="email"&&!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v))return"Enter a valid email address.";
+ if(kind==="link"&&!/^https:\/\/[^\s<>"]+$/i.test(v))return"A link must start with https://";
+ return""}
+async function contactsEditor(box){
+ const {data,error}=await db.from("site_contacts").select("*").order("sort_order");const m=el("div");
+ if(error){box.replaceChildren(el("div",{className:"amsg",textContent:"Contacts are not set up yet. Run UPDATE_3_FEATURES.sql in Supabase first."}));return}
+ const add=el("button",{className:"b g",textContent:"+ Add contact"});
+ add.onclick=async()=>{const {error}=await db.from("site_contacts").insert({kind:"phone",label:"New contact",value:"",sort_order:((data||[]).length+1)*10});if(error)return note(m,"Could not add (only the super administrator can).");website()};
+ const rows=(data||[]).map(x=>{
+  const kd=el("select",{},...CKINDS.map(k=>new Option(k[1],k[0]))),lb=el("input",{type:"text",value:x.label||"",maxLength:80,placeholder:"Label e.g. Course rep, Office, Department email"}),
+   vl=el("input",{type:"text",value:x.value||"",maxLength:200,placeholder:"Number, email, address or link"}),or=el("input",{type:"number",value:x.sort_order,style:"width:80px"}),
+   ac=el("input",{type:"checkbox",checked:x.is_active}),hp=el("input",{type:"checkbox",checked:!!x.help_contact}),rm=el("div"),
+   sv=el("button",{className:"b",textContent:"Save"}),dl=el("button",{className:"b g",textContent:"Delete"});
+  kd.value=x.kind;
+  sv.onclick=async()=>{const bad=contactValid(kd.value,vl.value);if(bad)return note(rm,bad);
+   const {error}=await db.from("site_contacts").update({kind:kd.value,label:lb.value.trim(),value:vl.value.trim(),sort_order:+or.value||100,is_active:ac.checked,help_contact:hp.checked}).eq("id",x.id);
+   note(rm,error?"Could not save (only the super administrator can).":"Saved. It is now live on the website.",!error);if(!error)loadContacts()};
+  dl.onclick=async()=>{if(!confirm("Delete this contact?"))return;const {error}=await db.from("site_contacts").delete().eq("id",x.id);if(error)return note(m,"Only the super administrator can delete.");await loadContacts();website()};
+  return el("div",{className:"card"},el("div",{className:"arow"},kd,lb),el("div",{className:"arow"},vl),el("div",{className:"arow"},el("label",{},ac," Show on site"),el("label",{},hp," Use for \"Forgot password\" help")," Order ",or),el("div",{className:"arow"},sv,dl),rm)});
+ box.replaceChildren(el("div",{className:"card"},el("div",{textContent:"Add, edit or hide the contacts shown on the website (the \"Contact us\" card and the password-help message on the login page). Changes go live straight away; no code editing is needed.",style:"color:var(--mute);margin-bottom:8px"}),add,m),...rows)}
+async function website(){const v=$("v-site");const {data:s}=await db.from("site_settings").select("key,value");
+ const g=k=>{const r=(s||[]).find(x=>x.key===k);return r?r.value:""};
+ const t=el("input",{type:"text",value:g("welcome_title"),maxLength:200,style:"width:100%"}),m=el("textarea",{value:g("welcome_message"),maxLength:600,style:"width:100%"}),ins=el("textarea",{value:g("reporting_instructions"),maxLength:600,style:"width:100%"}),msg=el("div");
+ const sv=el("button",{className:"b",textContent:"Save welcome text"});
+ sv.onclick=async()=>{const r=(k,val)=>({key:k,value:val,is_public:true,updated_by:me.id});
+  const {error}=await db.from("site_settings").upsert([r("welcome_title",t.value),r("welcome_message",m.value),r("reporting_instructions",ins.value)]);
+  note(msg,error?"Only the super administrator can change this.":"Saved. Refresh the public page to see it.",!error)};
+ const tm=el("div"),cb=el("div");v.replaceChildren(el("div",{className:"card"},el("h3",{textContent:"Welcome text"}),"Title",t,"Welcome message",m,"Instructions above the form",ins,sv,msg),mfaCard(),...(me&&me.role==="super_admin"?[adminsCard(),dbCard(),alertCard()]:[]),bgCard(s),qrCard(),el("h3",{textContent:"Website contacts"}),cb,el("h3",{textContent:"Team (HOD, Administrator, Coordinators)"}),tm);
+ await contactsEditor(cb);await teamEditor(tm)}
+async function teamEditor(box){const {data}=await db.from("team_members").select("*").order("sort_order").order("role_title");const m=el("div");
+ const add=el("button",{className:"b g",textContent:"+ Add team member"});
+ add.onclick=async()=>{const {error}=await db.from("team_members").insert({role_title:"New role",sort_order:((data||[]).length+1)*10});if(error)return note(m,"Could not add (check your role).");website()};
+ box.replaceChildren(add,m,...(data||[]).map(x=>{let photo=x.photo;
+  const img=el("img",{style:"width:90px;height:90px;border-radius:50%;object-fit:cover;background:var(--line)"});if(photo)img.src=photo;
+  const ti=el("input",{type:"text",value:x.role_title,maxLength:100,placeholder:"Role e.g. Head of Department"}),na=el("input",{type:"text",value:x.full_name,maxLength:150,placeholder:"Full name"}),
+   ms=el("textarea",{value:x.message||"",maxLength:400,placeholder:"Short message or phrase to show under the name (optional)",style:"width:100%"}),or=el("input",{type:"number",value:x.sort_order,style:"width:80px"}),fi=el("input",{type:"file",accept:"image/jpeg,image/png,image/webp"}),ac=el("input",{type:"checkbox",checked:x.is_active});
+  fi.onchange=async()=>{const f=fi.files[0];if(!f)return;try{photo=await compressImage(f,45000,480);img.src=photo;note(m,"Photo chosen. Press Save.",true)}catch(e){fi.value="";note(m,"Could not use that picture. Please choose a JPG, PNG or WebP.")}};
+  const sv=el("button",{className:"b",textContent:"Save"});
+  sv.onclick=async()=>{const {error}=await db.from("team_members").update({role_title:ti.value.trim(),full_name:na.value.trim(),photo,sort_order:+or.value||100,is_active:ac.checked,...(("message" in x)?{message:ms.value.trim()||null}:{})}).eq("id",x.id);note(m,error?"Could not save (photo over 200 KB or wrong role).":"Saved.",!error)};
+  const rp=el("button",{className:"b g",textContent:"Remove photo"});rp.onclick=()=>{photo=null;img.removeAttribute("src")};
+  const dl=el("button",{className:"b g",textContent:"Delete member"});
+  dl.onclick=async()=>{if(!confirm("Delete this team member?"))return;const {error}=await db.from("team_members").delete().eq("id",x.id);if(error)return note(m,"Only the super administrator can delete.");website()};
+  return el("div",{className:"card"},el("div",{className:"arow"},img,el("div",{style:"flex:1"},ti,na)),el("div",{className:"arow"},ms),el("div",{className:"arow"},fi,rp,el("label",{},ac," Show on site")," Order ",or),el("div",{className:"arow"},sv,dl))}))}
+const COURSES_2024J=[[100, "NURS101", "Anatomy I"], [100, "NURS103", "Basic Nursing I"], [100, "NURS104", "Basic Nursing II"], [100, "PURC107", "Communication Skills I"], [100, "NURS106", "First Aid, Emergency Nursing and Disaster Management"], [100, "PURC101", "French I"], [100, "NURS102", "Human Anatomy II"], [100, "NURS110", "Human Physiology II"], [100, "PURC114", "Introduction to African Studies"], [100, "PURC105", "Introduction to Christianity"], [100, "NURS105", "Introduction to General Psychology"], [100, "PURC109", "IT & Computer Fundamentals"], [100, "NURS107", "Medical Sociology / Traditional Medicine"], [100, "NURS109", "Microbiology & Infection Prevention"], [100, "NURS111", "Nursing Practical I"], [100, "NURS108", "Nursing Practicals II (General Nursing, Medical-Surgical)"], [100, "NURS113", "Physiology I"], [100, "NURS114", "Therapeutic Communication"], [100, "PURC301", "Personal Organization"], [200, "NURS201", "Advanced Nursing I"], [200, "NURS202", "Advanced Nursing II (Medical and Surgical Nursing)"], [200, "NURS215", "Behavioural Sciences"], [200, "NURS222", "Biochemistry for Nurses"], [200, "NURS220", "Child Protection and Abuse"], [200, "PURC201", "Christianity and Professional Ethics"], [200, "PURC102", "French II"], [200, "NURS215", "Medical Sociology and Traditional Medicine"], [200, "NURS206", "Medicine and Medical Nursing I"], [200, "NURS207", "Nursing Practicals III (Advanced Nursing)"], [200, "NURS208", "Nursing Practicals IV (Critical Care Nursing)"], [200, "NURS211", "Nursing Process"], [200, "NURS210", "Pathology"], [200, "NURS209", "Physical Assessment"], [200, "NURS117", "Professional Adjustment I"], [200, "PURC112", "Leadership, Development and Society"], [200, "NURS204", "Research Methods"], [200, "NURS212", "Surgery and Surgical Nursing I"], [200, "NURS219", "Theories in Nursing"], [300, "NURS324", "Community-Based Rehabilitation"], [300, "NURS301", "Medicine and Medical Nursing II"], [300, "NURS304", "Medicine and Medical Nursing III"], [300, "NURS306", "Nursing Practical VI (Obstetrics and Gynaecology Nursing I)"], [300, "NURS308", "Nursing Practical VII (Public Health Nursing / Community-Based Rehabilitation)"], [300, "NURS303", "Nursing Practicals V (Paediatric Nursing)"], [300, "NURS305", "Nutrition and Dietetics"], [300, "NURS310", "Obstetrics and Gynaecology Nursing I"], [300, "NURS307", "Paediatric Nursing I"], [300, "NURS312", "Paediatric Nursing II"], [300, "NURS309", "Palliative Care Nursing"], [300, "NURS322", "Patient/Family-Centred Care Study"], [300, "NURS314", "Pharmacology, Therapeutics and Pharmacovigilance II"], [300, "NURS311", "Pharmacology, Therapeutics and Pharmacovigilance I"], [300, "NURS316", "Principles of Curriculum Development"], [300, "NURS302", "Public Health Nursing"], [300, "NURS313", "Research Methods I"], [300, "NURS318", "Research Methods II"], [300, "NURS315", "Surgery and Surgical Nursing II"], [300, "NURS320", "Surgery and Surgical Nursing III"]];
+const COURSES_2025NJ=[[100, "NURS103", "Basic Nursing I"], [100, "NURS104", "Basic Nursing II"], [100, "PURC107", "Communication Skills"], [100, "NURS106", "First Aid, Emergency Nursing and Disaster Management"], [100, "PURC101", "French I"], [100, "NURS115", "Health Promotion"], [100, "NURS101", "Human Anatomy I"], [100, "NURS102", "Human Anatomy II"], [100, "NURS113", "Human Physiology I"], [100, "NURS110", "Human Physiology II"], [100, "PURC109", "Information Technology and Computer Fundamentals"], [100, "PURC114", "Introduction to African Studies"], [100, "PURC105", "Introduction to Christianity"], [100, "NURS105", "Introduction to General Psychology"], [100, "NURS109", "Microbiology and Infection Prevention/Control"], [100, "NURS111", "Nursing Practical I (Basic Nursing – Skills Lab Competencies)"], [100, "NURS108", "Nursing Practical II (General Nursing, Medical + Surgical + Physical Assessment)"], [100, "PURC301", "Personal Organization"], [100, "NURS117", "Professional Adjustment in Nursing"], [100, "NURS114", "Therapeutic Communication"], [200, "NURS201", "Advanced Nursing I"], [200, "NURS202", "Advanced Nursing II (Medical and Surgical Nursing)"], [200, "NURS215", "Behavioural Sciences"], [200, "NURS222", "Biochemistry for Nurses"], [200, "NURS220", "Child Protection and Abuse"], [200, "PURC201", "Christianity and Professional Ethics"], [200, "PURC102", "French II"], [200, "PURC112", "Leadership, Development and Society"], [200, "NURS217", "Medical Sociology and Traditional Medicine"], [200, "NURS206", "Medicine and Medical Nursing I"], [200, "NURS207", "Nursing Practicals III (Advanced Nursing)"], [200, "NURS208", "Nursing Practicals IV (Critical Care Nursing)"], [200, "NURS211", "Nursing Process"], [200, "NURS210", "Pathology"], [200, "NURS209", "Physical Assessment"], [200, "NURS204", "Statistics"], [200, "NURS212", "Surgery and Surgical Nursing I"], [200, "NURS219", "Theories in Nursing"]];
+const COURSES_2024NS=[[100, "NURS104", "Basic Nursing I"], [100, "NURS105", "Basic Nursing II"], [100, "NURS106", "Human Anatomy I"], [100, "NURS108", "Human Physiology I"], [100, "NURS109", "Pathology"], [100, "NURS110", "Communication Skills I"], [100, "NURS113", "Introduction to General Psychology"], [100, "NURS114", "Therapeutic Communication"], [100, "NURS115", "Health Promotion"], [100, "NURS117", "Introduction to Christianity"], [100, "PURC102", "Introduction to African Studies"], [100, "PURC107", "Christianity and Professional Ethics"], [100, "PURC114", "French I"], [100, "PURC105", "French II"], [100, "PURC109", "Statistics"], [100, "NURS102", "Title to be confirmed (NURS102)"], [100, "NURS103", "Title to be confirmed (NURS103)"], [100, "NURS111", "Title to be confirmed (NURS111)"], [200, "NURS101", "Title to be confirmed (NURS101)"], [200, "NURS201", "Advanced Nursing I"], [200, "NURS202", "Advanced Nursing I (Medical and Surgical Nursing)"], [200, "NURS206", "Nursing Process"], [200, "NURS207", "Nursing Practicals I (Advanced Nursing)"], [200, "NURS208", "Nursing Practicals II (General Nursing, Medical and Surgical/Physical Assessment)"], [200, "NURS209", "Medicine and Medical Nursing I"], [200, "NURS210", "Theories in Nursing"], [200, "NURS211", "Microbiology and Infection Prevention"], [200, "NURS212", "Medical Sociology and Traditional Medicine"], [200, "NURS215", "Title to be confirmed (NURS215)"], [200, "NURS217", "Leadership, Development and Society"], [200, "NURS219", "Surgical and Surgical Nursing II"], [200, "NURS222", "Title to be confirmed (NURS222)"], [200, "NURS720", "Title to be confirmed (NURS720)"], [200, "PURC201", "Title to be confirmed (PURC201)"], [200, "PURC301", "Title to be confirmed (PURC301)"]];
+const COURSES_2024MJ=[[100, "MWF101", "Basic Nursing I"], [100, "MWF103", "Communication Skills I"], [100, "MWF105", "Basic Nursing II"], [100, "MWF107", "Human Anatomy II"], [100, "MWF108", "Human Physiology II"], [100, "MWF109", "Health Promotion"], [100, "MWF112", "Nutrition and Dietetics"], [100, "MWF113", "Introduction to General Psychology"], [100, "MWFP106", "Behavioural Sciences"], [100, "MWFP204", "First Aid, Emergency Nursing and Disaster Management"], [100, "MWFP205", "Introduction to Christianity"], [100, "MWFP206", "Introduction to African Studies"], [100, "MWFP208", "IT and Computer Fundamentals"], [100, "MWFP211", "Microbiology and Infection Prevention"], [100, "PURC105", "French I"], [100, "PURC107", "Christianity and Professional Ethics"], [100, "PURC109", "French II"], [100, "PURC114", "Therapeutic Communication"], [200, "MWFP202", "Biochemistry for Midwives"], [200, "MWFP203", "Nursing Process"], [200, "MWFP209", "Advanced Nursing"], [200, "MWFP210", "Medical Nursing I"], [200, "MWFP213", "Human Reproductive Anatomy and Foetus I"], [200, "MWFP214", "Human Reproductive Anatomy and Foetus II"], [200, "MWFP216", "Human Reproductive Physiology and Foetus I"], [200, "MWFP218", "Human Reproductive Physiology and Foetus II"], [200, "MWFP220", "Physiology and Management of Normal Pregnancy"], [200, "MWFP222", "Child Protection and Abuse"], [200, "MWFP301", "Physiology and Management of Normal Puerperium and Neonates"], [200, "MWFP303", "Physiology and Management of Normal Labour II"], [200, "MWFP305", "Midwifery Practicum I"], [200, "MWFP307", "Nursing Practicum III (Advanced Nursing)"], [200, "MWFP311", "Public Health Nursing"], [200, "MWFP313", "Research Methods I"], [200, "PURC201", "Title to be confirmed (PURC201)"], [200, "PURC301", "Title to be confirmed (PURC301)"], [300, "MWFP303", "Advanced Midwifery and Theatre Nursing"], [300, "MWFP309", "Epidemiology and Family Studies"], [300, "MWFP315", "Pharmacology, Therapeutics and Pharmacovigilance I"], [300, "MWFP321", "Physiology and Management of Abnormal Labour/Emergency Management"], [300, "MWFP307", "Midwifery Practicum II (Normal and Abnormal Pregnancy, Labour and Puerperium)"]];
+const COURSES_2023J=[[100, "NURS101", "Anatomy I"], [100, "NURS103", "Basic Nursing I"], [100, "PURC107", "Communication Skills I"], [100, "PURC105", "Introduction to Christianity"], [100, "NURS105", "Introduction to General Psychology"], [100, "PURC109", "IT & Computer Fundamentals"], [100, "NURS109", "Microbiology and Infection Prevention"], [100, "NURS111", "Nursing Practical I"], [100, "NURS113", "Physiology I"], [100, "NURS102", "Anatomy II"], [100, "NURS104", "Basic Nursing II"], [100, "NURS106", "First Aid and Emergency Nursing"], [100, "PURC101", "French I"], [100, "PURC114", "Introduction to African Studies"], [100, "NURS107", "Medical Sociology / Traditional Medicine"], [100, "NURS108", "Nursing Practicals II (General Nursing, Medical-Surgical)"], [100, "NURS110", "Physiology II"], [100, "NURS112", "Professional Adjustment in Nursing"], [100, "NURS114", "Therapeutic Communication"], [200, "NURS201", "Advanced Nursing I"], [200, "NURS203", "Chemistry for Nurses"], [200, "STHE121", "Christianity and Professional Ethics"], [200, "PURC102", "French II"], [200, "NURS205", "Health Promotion"], [200, "NURS207", "Nursing Practicals III (Medical-Surgical)"], [200, "NURS211", "Nursing Process"], [200, "PENS301", "Personal Organization"], [200, "NURS209", "Physical Assessment"], [200, "PURC116", "Socio-Behavioral Skills"], [200, "NURS202", "Advanced Nursing II (Medical-Surgical)"], [200, "NURS204", "Basic Statistics"], [200, "NURS220", "Child Protection and Abuse"], [200, "PURC112", "Leadership, Development and Society"], [200, "NURS206", "Medical Nursing I"], [200, "NURS208", "Nursing Practicals IV (Critical Care Nursing)"], [200, "NURS210", "Pathology"], [200, "NURS212", "Surgical Nursing I"], [300, "NURS301", "Medical Nursing II"], [300, "NURP3313", "Nursing Practicals V (Paediatric Nursing)"], [300, "NURS305", "Nutrition and Dietetics"], [300, "NURS307", "Paediatric Nursing I"], [300, "NURS309", "Palliative Care Nursing"], [300, "NURS311", "Pharmacology, Therapeutics and Pharmacovigilance I"], [300, "NURS313", "Research Methods I"], [300, "NURS315", "Surgical Nursing II"], [300, "NURS324", "Community-Based Rehabilitation"], [300, "NURS304", "Medicine and Medical Nursing III"], [300, "NURS306", "Nursing Practical VI (Obstetrics and Gynaecology Nursing I)"], [300, "NURS308", "Nursing Practicals VII (Public Health Nursing/ Community-Based Rehabilitation)"], [300, "NURS310", "Obstetrics and Gynaecology Nursing I"], [300, "NURS312", "Paediatric Nursing II"], [300, "NURS322", "Patient/Family-Centred Care Study"], [300, "NURS314", "Pharmacology, Therapeutics and Pharmacovigilance II"], [300, "NURS316", "Principles of Curriculum Development"], [300, "NURS302", "Public Health Nursing"], [300, "NURS318", "Research Methods II"], [300, "NURS320", "Surgery and Surgical Nursing III"], [400, "NURS401", "Adolescent Health and Development"], [400, "NURS417", "Complementary and Traditional/Alternate Medicine"], [400, "NURS403", "Gerontology & Home Nursing"], [400, "NURS405", "Logistics and Supply Chain Management"], [400, "NURS407", "Management and Administration in Nursing"], [400, "NURS409", "Mental Health Nursing"], [400, "NURS415", "Obstetrics and Gynaecology Nursing II"], [400, "NURS413", "Tools and Methods of Teaching (with peer teaching)"]];
+const PRESETS=[{label:"2023 Nursing January (Levels 100 to 400)",year:2023,programme:"Nursing",intake:"January",rows:COURSES_2023J},{label:"2024 Nursing January (Levels 100 to 300)",year:2024,programme:"Nursing",intake:"January",rows:COURSES_2024J},{label:"2025 Nursing January (Levels 100 and 200)",year:2025,programme:"Nursing",intake:"January",rows:COURSES_2025NJ},{label:"2024 Nursing September (Levels 100 and 200)",year:2024,programme:"Nursing",intake:"September",rows:COURSES_2024NS},{label:"2024 Midwifery January (Levels 100 to 300)",year:2024,programme:"Midwifery",intake:"January",rows:COURSES_2024MJ}];
+function waNumber(c){let d=String(c||"").replace(/\D/g,"");if(d.length===10&&d[0]==="0")d="233"+d.slice(1);return d.length>=11&&d.length<=15?d:""}
+function waLink(n,t){return "https://wa.me/"+n+"?text="+encodeURIComponent(t)}
+async function messageStudents(sub,lab){
+ const {error}=await db.rpc("log_export",{p_description:"WhatsApp message list: "+sub.length+" reports ("+lab+")"});if(error)return note($("cm"),"Your role may not message students.");
+ const by=new Map();sub.forEach(r=>{const n=waNumber(r.contact),k=n||("x"+r.id),o=by.get(k)||{n,name:r.full_name,rows:[],sent:false};o.rows.push(r);by.set(k,o)});
+ const people=[...by.values()],ok=people.filter(p=>p.n);
+ const tpl=el("textarea",{style:"width:100%;min-height:100px",maxLength:600});
+ tpl.value="Hello {name}, this is the Nursing and Midwifery Department. Your reported results issue ({course}, reference {ref}) is being looked into. We will update you soon. Thank you.";
+ const text=p=>tpl.value.replaceAll("{name}",p.name).replaceAll("{course}",[...new Set(p.rows.map(r=>r.course_name))].join(", ")).replaceAll("{ref}",p.rows.map(r=>r.reference_number).join(", "));
+ const list=el("div",{style:"max-height:34vh;overflow:auto;margin:8px 0"}),info=el("div",{style:"color:var(--mute);margin:6px 0"}),tmsg=el("div");
+ const draw=()=>{list.replaceChildren();people.forEach(p=>{const row=el("div",{className:"arow"+(p.sent?" off":"")});
+  row.append(el("span",{textContent:(p.sent?"\u2713 ":"")+p.name+(p.n?"":"  (no valid number)"),style:"flex:1"}));
+  if(p.n){const a=el("a",{href:waLink(p.n,text(p)),target:"_blank",rel:"noopener noreferrer",textContent:"WhatsApp",style:"color:var(--blu);font-weight:700"});a.onclick=()=>{p.sent=true;setTimeout(draw,200)};row.append(a)}
+  list.append(row)});const done=people.filter(p=>p.sent).length;info.textContent=done+" of "+ok.length+" opened. People with more than one course get ONE message listing all their courses."};
+ const next=el("button",{className:"b",textContent:"Open next chat"});
+ next.onclick=()=>{const p=ok.find(x=>!x.sent);if(!p){info.textContent="All chats have been opened.";return}p.sent=true;window.open(waLink(p.n,text(p)),"_blank","noopener");draw()};
+ const copy=el("button",{className:"b g",textContent:"Copy all numbers"});
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(ok.map(p=>"+"+p.n).join("\n"));info.textContent="Numbers copied. Paste them to build a WhatsApp Broadcast list."}catch(e){info.textContent="Could not copy."}};
+ const tn=el("input",{type:"text",placeholder:"Your own number, e.g. 0241234567",maxLength:20,style:"flex:1"}),tb=el("button",{className:"b g",textContent:"Send a test to this number"});
+ tb.onclick=()=>{const n=waNumber(tn.value);if(!n)return note(tmsg,"Enter a valid phone number.");const p=ok[0]||people[0];window.open(waLink(n,p?text(p):tpl.value),"_blank","noopener")};
+ const close=el("button",{className:"b g",textContent:"Close"}),ov=el("div",{className:"noprint",id:"waDlg",style:"position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px"},
+  el("div",{className:"card",style:"width:min(96vw,560px);max-height:92vh;overflow:auto"},el("h3",{textContent:"Message students on WhatsApp ("+lab+")"}),
+   el("div",{textContent:"WhatsApp does not allow one tap to message many people. Tap Open next chat: each chat opens with the message ready, and you press Send in WhatsApp.",style:"color:var(--mute);margin-bottom:8px"}),
+   "Message ({name}, {course}, {ref} are filled in for each student)",tpl,el("div",{className:"arow"},tn,tb),tmsg,info,list,el("div",{className:"arow"},next,copy,close)));
+ close.onclick=()=>ov.remove();document.body.append(ov);draw()}
+$("wab").onclick=()=>pickBatch("Continue",messageStudents);
+async function mfaGate(){
+ const {data:aal}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(aal&&aal.currentLevel==="aal2")return false;
+ if(aal&&aal.nextLevel==="aal2"){mfaPrompt();return true}
+ mfaEnrollScreen();return true}
+async function mfaPrompt(){const {data:f}=await db.auth.mfa.listFactors();const fac=((f&&f.totp)||[]).find(x=>x.status==="verified");
+ if(!fac)return note($("lm"),"No authenticator is set up for this account.");
+ const inp=el("input",{type:"text",inputMode:"numeric",maxLength:6,placeholder:"6-digit code",autocomplete:"one-time-code",style:"width:100%;margin:6px 0"});
+ const btn=el("button",{className:"b",textContent:"Verify",style:"width:100%"}),m=el("div");
+ let wrong=0;const go=async()=>{const c=await db.auth.mfa.challenge({factorId:fac.id});if(c.error)return note(m,"Could not start verification.");
+  const v=await db.auth.mfa.verify({factorId:fac.id,challengeId:c.data.id,code:inp.value.trim()});if(v.error){if(++wrong>=5){await db.auth.signOut();location.reload();return}return note(m,"Wrong code. Try again.")}boot()};
+ btn.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};
+ $("login").replaceChildren(el("h2",{textContent:"Two-step sign-in"}),el("div",{textContent:"Enter the 6-digit code from Google Authenticator (or your authenticator app).",style:"color:var(--mute)"}),inp,btn,m);$("login").hidden=false;inp.focus()}
+async function mfaEnroll(box,after){const m=el("div");{const {data:f0}=await db.auth.mfa.listFactors();for(const x of ((f0&&f0.all)||[]).filter(x=>x.status==="unverified"))await db.auth.mfa.unenroll({factorId:x.id})}const {data,error}=await db.auth.mfa.enroll({factorType:"totp",friendlyName:"Admin "+Date.now()});
+ if(error)return box.replaceChildren(el("div",{className:"amsg",textContent:"Could not start setup: "+error.message}));
+ const inp=el("input",{type:"text",inputMode:"numeric",maxLength:6,placeholder:"6-digit code",style:"width:100%;margin:6px 0"}),btn=el("button",{className:"b",textContent:"Confirm and turn on"});
+ btn.onclick=async()=>{const c=await db.auth.mfa.challenge({factorId:data.id});if(c.error)return note(m,"Could not verify.");
+  const v=await db.auth.mfa.verify({factorId:data.id,challengeId:c.data.id,code:inp.value.trim()});if(v.error)return note(m,"Wrong code.");note(m,"Two-step sign-in is now ON for your account.",true);if(after)after()};
+ box.replaceChildren(el("div",{textContent:"1. Scan this QR code with Google Authenticator, Microsoft Authenticator or Authy. 2. Type the 6-digit code it shows."}),el("img",{src:data.totp.qr_code,alt:"QR code",style:"width:200px;height:200px;background:#fff;display:block;margin:8px 0"}),el("div",{textContent:"Or type this key: "+data.totp.secret,style:"font-family:monospace;word-break:break-all"}),inp,btn,m)}
+function mfaEnrollScreen(){const box=el("div");$("login").replaceChildren(el("h2",{textContent:"Set up two-step sign-in (required)"}),el("div",{textContent:"Every administrator must use a 6-digit code from Google Authenticator after entering their password. Set it up once now.",style:"color:var(--mute);margin-bottom:8px"}),box);$("login").hidden=false;mfaEnroll(box,()=>boot())}
+function mfaCard(){const box=el("div");
+ const en=el("button",{className:"b g",textContent:"Add another phone / authenticator (backup)"});en.onclick=()=>mfaEnroll(box);
+ return el("div",{className:"card"},el("h3",{textContent:"Security: two-step sign-in is ON for every admin"}),el("div",{textContent:"After the password, a 6-digit code from Google Authenticator is always asked. Add a second phone as a backup in case one is lost.",style:"color:var(--mute);margin-bottom:8px"}),en,box)}
+async function deletedCard(){const {data,error}=await db.from("deleted_cases").select("id,deleted_at,snapshot").order("deleted_at",{ascending:false}).limit(100);
+ const box=el("div",{className:"card"},el("h3",{textContent:"Deleted reports (can be restored)"})),m=el("div");
+ if(error||!data||!data.length){box.append(el("div",{textContent:error?"Not available yet (run SECURITY_UPGRADE.sql).":"No deleted reports.",style:"color:var(--mute)"}));return box}
+ const t=el("table",{},el("tr",{},...["Deleted","Student","Index","Reference","Restore"].map(h=>el("th",{textContent:h}))));
+ data.forEach(r=>{const sn=r.snapshot||{},cs=sn.case||{},b=el("button",{className:"b g",textContent:"Restore"});
+  b.onclick=async()=>{if(!confirm("Restore report "+(cs.reference_number||"")+"?"))return;const {data:d,error:e}=await db.rpc("admin_restore_case",{p_deleted_id:r.id});
+   const bad=e||(d&&d.status!=="ok");note(m,bad?"Could not restore: "+((d&&d.message)||(e&&e.message)):"Report restored.",!bad);if(!bad)auditLog()};
+  t.append(el("tr",{},...[new Date(r.deleted_at).toLocaleString(),sn.student_name||"",sn.index_number||"",cs.reference_number||""].map(x=>el("td",{textContent:x})),el("td",{},b)))});
+ box.append(el("div",{className:"wrap"},t),m);return box}
+function backupCard(){const m=el("div"),b=el("button",{className:"b",textContent:"Download full backup (JSON)"});
+ b.onclick=async()=>{b.disabled=true;note(m,"Preparing backup...",true);
+  const grab=async(tbl,ord)=>{let all=[],from=0;for(;;){const {data,error}=await db.from(tbl).select("*").order(ord).range(from,from+999);if(error)throw error;all=all.concat(data);if(data.length<1000)break;from+=1000}return all};
+  try{const out={created:new Date().toISOString()};
+   for(const [k,o] of [["v_cases_full","created_at"],["students","created_at"],["courses","name"],["course_assignments","created_at"],["admission_batches","admission_year"],["issue_categories","sort_order"],["case_statuses","sort_order"],["case_notes","created_at"],["case_status_history","changed_at"],["deleted_cases","deleted_at"]])out[k]=await grab(k,o);
+   out.student_programme_types=Object.values(await extrasMap());
+   await db.rpc("log_export",{p_description:"Full backup"});
+   el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(out)],{type:"application/json"})),download:"exam-platform-backup-"+new Date().toISOString().slice(0,10)+".json"}).click();note(m,"Backup downloaded. Keep it somewhere private and safe.",true)}
+  catch(e){note(m,"Backup failed: "+(e.message||e))}b.disabled=false};
+ return el("div",{className:"card"},el("h3",{textContent:"Backup"}),el("div",{textContent:"Contains private student details. Store it in a private place.",style:"color:var(--mute);margin-bottom:8px"}),b,m)}
+async function studentAccounts(){const v=$("v-students"),q=el("input",{type:"text",placeholder:"Search student ID, name or programme type (Regular, Assess, Top-Up)"}),m=el("div"),box=el("div"),cntEl=el("div",{style:"margin:8px 0;font-weight:600"});
+ const tf=el("select",{},new Option("All programme types",""),...TYPES.map(x=>new Option(x,x)),new Option("Not chosen","Not chosen")),xb=el("button",{className:"b g",textContent:"Download Excel (current list)"});
+ const ORD=["Regular","Assess","Top-Up","Not chosen"];let shown=[];
+ const sf=el("select",{},new Option("Sort: programme type, then name","type"),new Option("Sort: newest joined first","new"),new Option("Sort: oldest joined first","old")),byDate=()=>sf.value==="new"||sf.value==="old",jt=a=>a.created_at?new Date(a.created_at).getTime()||0:0,jd=a=>a.created_at?new Date(a.created_at).toLocaleString():"-";
+ const act=async(fn,args,okMsg)=>{const {data,error}=await db.rpc(fn,args);const bad=error||(data&&data.status==="error");note(m,bad?"Could not do that: "+((data&&data.message)||(error&&error.message)):okMsg,!bad);load()};
+ const load=async()=>{const qs=q.value.trim(),qw=typeWord(qs),qt=qw==="Not stated"?"Not chosen":qw;
+  const {data,error}=await db.rpc("admin_list_student_accounts",{p_search:qt?"":qs});if(error)return note(m,"Could not load accounts (run STUDENT_ACCOUNTS.sql).");
+  const X={};let exOk=true;try{const ex=await db.rpc("admin_list_student_extras");if(ex.error||!Array.isArray(ex.data))exOk=false;else ex.data.forEach(r=>{X[String(r.index_number).toUpperCase()]=r})}catch(e){exOk=false}
+  if(!exOk)note(m,"Editing the intake year and programme type needs UPDATE_3_FEATURES.sql to be run in Supabase first.");
+  const exOf=a=>X[String(a.index_number).toUpperCase()]||{},tpOf=a=>exOf(a).student_type||"",f=tf.value||qt;
+  const list=(data||[]).filter(a=>!f||(f==="Not chosen"?!tpOf(a):tpOf(a)===f)).sort((a,b)=>byDate()?(sf.value==="new"?jt(b)-jt(a):jt(a)-jt(b)):(ORD.indexOf(tpOf(a)||"Not chosen")-ORD.indexOf(tpOf(b)||"Not chosen")||String(a.full_name).localeCompare(String(b.full_name))));
+  const cts=ORD.map(k=>[k,list.filter(a=>(tpOf(a)||"Not chosen")===k).length]).filter(x=>x[1]).map(x=>x[0]+" "+x[1]).join(", ");
+  cntEl.textContent=list.length+" student(s)"+(cts?": "+cts:"");
+  shown=list.map(a=>{const ex=exOf(a),yr=ex.intake_year||parseInt(a.batch,10)||"";return{a,tp:tpOf(a)||"Not chosen",year:yr,batch:ex.intake_year&&a.batch?String(a.batch).replace(/^\d{4}/,ex.intake_year):a.batch}});
+  const t=el("table",{},el("tr",{},...["Student ID","Name","Batch","Intake year","Programme type","Phone","Joined","Reports","Last login","Status","Actions"].map(h=>el("th",{textContent:h}))));let g="";
+  list.forEach(a=>{const ex=exOf(a),curY=ex.intake_year||parseInt(a.batch,10)||0,curT=ex.student_type||"",grp=curT||"Not chosen";
+   if(!byDate()&&grp!==g){g=grp;t.append(el("tr",{className:"gh"},el("td",{colSpan:11,textContent:grp+" students ("+list.filter(x=>(tpOf(x)||"Not chosen")===grp).length+")"})))}
+   const ys=el("select",{},...[...Array(18)].map((_,i)=>new Option(2023+i,2023+i))),ts=el("select",{},new Option("Not chosen",""),...TYPES.map(x=>new Option(x,x)));
+   if(curY&&(curY<2023||curY>2040))ys.prepend(new Option(curY,curY));ys.value=String(curY);ts.value=curT;if(!exOk){ys.disabled=true;ts.disabled=true}
+   const sv=el("button",{className:"b",textContent:"Save changes",disabled:!exOk}),rs=el("button",{className:"b g",textContent:"Reset password"}),tg=el("button",{className:"b g",textContent:a.is_active?"Switch off":"Switch on"}),dl=el("button",{className:"b g",textContent:"Delete",style:"color:var(--bad);border-color:var(--bad)"});
+   sv.onclick=async()=>{const y=+ys.value,tp=ts.value;let bad="",did=false;
+    if(y!==curY){if(!confirm("Change the intake year of "+a.index_number+" from "+curY+" to "+y+"?"))return;
+     const r=await db.rpc("admin_set_student_year",{p_index:a.index_number,p_year:y});if(r.error||(r.data&&r.data.status==="error"))bad=(r.data&&r.data.message)||(r.error&&r.error.message)||"error";else did=true}
+    if(!bad&&tp!==curT&&tp){const r=await db.rpc("admin_set_student_type",{p_index:a.index_number,p_type:tp});if(r.error||(r.data&&r.data.status==="error"))bad=(r.data&&r.data.message)||(r.error&&r.error.message)||"error";else did=true}
+    if(!bad&&!did)return note(m,"Nothing to save: no change was made.");
+    note(m,bad?"Could not save: "+bad:"Saved for "+a.index_number+".",!bad);load()};
+   rs.onclick=()=>{const pw=prompt("Type a NEW temporary password for "+a.index_number+" (8+ characters with letters and numbers). Tell the student; they can change it after logging in.");if(pw)act("admin_reset_student_password",{p_account_id:a.id,p_new:pw},"Password reset for "+a.index_number+".")};
+   tg.onclick=()=>act("admin_set_student_active",{p_account_id:a.id,p_active:!a.is_active},"Saved.");
+   dl.onclick=()=>{if(confirm("Delete the account of "+a.index_number+"? Their reports are kept. They (or the real owner of the ID) can register again."))act("admin_delete_student_account",{p_account_id:a.id},"Account deleted.")};
+   const batch=ex.intake_year&&a.batch?String(a.batch).replace(/^\d{4}/,ex.intake_year):a.batch;
+   t.append(el("tr",{},...[a.index_number,a.full_name,batch].map(x=>el("td",{textContent:x})),el("td",{},ys),el("td",{},ts),...[a.contact,jd(a),a.reports,a.last_login_at?new Date(a.last_login_at).toLocaleString():"never",a.locked?"Locked":(a.is_active?"Active":"Off")].map(x=>el("td",{textContent:x})),el("td",{},sv," ",rs," ",tg," ",dl)))});
+  box.replaceChildren(list.length?el("div",{className:"wrap"},t):el("div",{textContent:(data&&data.length)?"No students of this programme type.":"No student accounts yet.",style:"color:var(--mute)"}))};
+ xb.onclick=async()=>{if(!shown.length)return note(m,"No students to export.");
+  const {error}=await db.rpc("log_export",{p_description:"Excel: "+shown.length+" student accounts"});if(error)return note(m,"Your role may not export records.");
+  if(typeof XLSX==="undefined")return note(m,"The Excel tool did not load. Refresh and try again.");
+  const H=["No.","Student ID","Full name","Programme type","Batch","Intake year","Phone","Joined","Reports","Last login","Status"];
+  const rowOf=(s,i)=>{const a=s.a;return[i+1,a.index_number,a.full_name,s.tp,s.batch||"",s.year||"",a.contact||"",jd(a),a.reports,a.last_login_at?new Date(a.last_login_at).toLocaleString():"never",a.locked?"Locked":(a.is_active?"Active":"Off")]};
+  const sorted=byDate()?shown.slice():shown.slice().sort((x,y)=>ORD.indexOf(x.tp)-ORD.indexOf(y.tp)||String(x.a.full_name).localeCompare(String(y.a.full_name)));
+  const wb=XLSX.utils.book_new(),add=(name,l,title)=>{const ws=XLSX.utils.aoa_to_sheet([[title],["Generated: "+new Date().toLocaleString()+"   |   "+l.length+" student(s)"],[],H].concat(l.map(rowOf)));ws["!cols"]=[6,16,28,16,22,12,16,20,9,22,10].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,name)};
+  add("All students",sorted,"STUDENT ACCOUNTS - ALL PROGRAMME TYPES");
+  ORD.forEach(k=>{const l=sorted.filter(x=>x.tp===k);if(l.length)add(k,l,"STUDENT ACCOUNTS - "+k.toUpperCase())});
+  XLSX.writeFile(wb,"student-accounts-"+new Date().toISOString().slice(0,10)+".xlsx");note(m,"Excel file downloaded ("+shown.length+" students).",true)};
+ q.oninput=()=>{clearTimeout(q._t);q._t=setTimeout(load,300)};tf.onchange=load;sf.onchange=load;
+ v.replaceChildren(el("div",{className:"card"},el("h3",{textContent:"Student accounts"}),el("div",{textContent:"Students create their own account with their student ID and choose their programme type (Regular, Assess or Top-Up). Use the filter to view one type at a time, or type Regular, Assess or Top-Up in the search box. The Excel download includes a Programme type column and uses the list as filtered below. If someone registered an ID that is not theirs, Delete that account so the real student can register. Reset gives a temporary password (for students who forgot theirs). You can also change a student\u2019s intake year and programme type in the table.",style:"color:var(--mute);margin-bottom:8px"}),el("div",{className:"f"},q,tf,sf,xb),m,cntEl),el("div",{className:"card"},box));load()}
+async function auditLog(){const v=$("v-audit");
+ const {data,error}=await db.from("audit_logs").select("id,actor_id,action,table_name,record_id,created_at").order("id",{ascending:false}).limit(200);
+ if(error)return v.replaceChildren(el("div",{className:"amsg",textContent:"Only the super administrator can view the audit log."}));
+ const {data:ps}=await db.from("admin_profiles").select("user_id,full_name");const nm2={};(ps||[]).forEach(p=>{nm2[p.user_id]=p.full_name});
+ const t=el("table",{},el("tr",{},...["When","Who","Action","Table","Record"].map(h=>el("th",{textContent:h}))));
+ (data||[]).forEach(r=>t.append(el("tr",{},...[new Date(r.created_at).toLocaleString(),nm2[r.actor_id]||(r.actor_id?String(r.actor_id).slice(0,8):"system"),r.action,r.table_name||"",String(r.record_id||"").slice(0,13)].map(x=>el("td",{textContent:x})))));
+ v.replaceChildren(backupCard(),await deletedCard(),el("div",{className:"card"},el("h3",{textContent:"Audit log (latest 200 actions, cannot be edited or deleted)"}),(data&&data.length)?el("div",{className:"wrap"},t):el("div",{textContent:"No entries yet.",style:"color:var(--mute)"})))}
+async function courseBatches(){const v=$("v-courses");
+ const sy=el("select"),sp=el("select"),st=el("select"),si=el("select"),sl=el("select"),m=el("div"),body=el("div"),q=el("input",{type:"text",placeholder:"Search courses in this group",style:"width:100%;margin-top:8px"});
+ for(let y=2023;y<=2040;y++)sy.append(new Option(y+" Year Batch",y));
+ sp.append(new Option("Nursing","Nursing"),new Option("Midwifery","Midwifery"));
+ let ptypes=["Regular","Access","Top-Up"];
+ const fillTypes=async()=>{const {data}=await db.from("programme_types").select("name").eq("is_active",true).order("sort_order");if(data&&data.length)ptypes=data.map(x=>x.name);
+  const cur=st.value;st.replaceChildren(new Option("Select programme type",""));ptypes.forEach(n=>st.append(new Option(n,n)));st.value=ptypes.includes(cur)?cur:"Regular"};
+ st.append(new Option("Select programme type",""));ptypes.forEach(n=>st.append(new Option(n,n)));st.value="Regular";
+ si.append(new Option("January Intake","January"),new Option("September Intake","September"));
+ [100,200,300,400].forEach(l=>sl.append(new Option("Level "+l,l)));
+ const yy=new Date().getFullYear();if(yy>=2023&&yy<=2040)sy.value=String(yy);
+ let list=[];
+ const draw=()=>{body.replaceChildren();
+  if(!st.value){body.append(el("div",{className:"card"},el("h3",{textContent:"Choose the programme type"}),el("div",{textContent:"Select Regular, Access or Top-Up above to see or add the courses of that batch. Every batch belongs to exactly one programme type.",style:"color:var(--mute)"})));return}
+  const code=el("input",{type:"text",placeholder:"Course code e.g. ANA101",maxLength:20}),nm_=el("input",{type:"text",placeholder:"Course name",maxLength:150});
+  const sem=el("select");sem.append(new Option("Semester: not specified",""),new Option("First Semester","1"),new Option("Second Semester","2"));
+  const act=el("select");act.append(new Option("Active","1"),new Option("Inactive","0"));
+  const add=el("button",{className:"b",textContent:"Add course to this group"});
+  add.onclick=async()=>{if(!st.value)return note(m,"Please select the programme type first.");
+   const ex=await db.from("admission_batches").select("id").eq("admission_year",+sy.value).eq("programme",sp.value).eq("programme_type",st.value).eq("intake",si.value).maybeSingle();
+   if(!(ex&&ex.data)&&!confirm("This creates a NEW batch:\n"+sy.value+" "+sp.value+" - "+st.value+" - "+si.value+" Intake\n\nIs the programme type ("+st.value+") correct?"))return;
+   const {data,error}=await db.rpc("admin_assign_course",Object.assign({p_code:code.value,p_name:nm_.value,p_year:+sy.value,p_programme:sp.value,p_intake:si.value,p_level:+sl.value,p_semester:sem.value?+sem.value:null,p_active:act.value==="1"},st.value!=="Regular"?{p_type:st.value}:{}));
+   if(error)return note(m,"Could not add (check your role).");if(data.status!=="ok")return note(m,data.message);note(m,"Course added.",true);await lookups();load()};
+  body.append(el("div",{className:"card"},el("h3",{textContent:"Add a course to "+sy.value+" "+sp.value+" ("+st.value+") "+si.value+" Intake, Level "+sl.value}),el("div",{className:"f"},code,nm_,sem,act),add));
+  const t=q.value.toLowerCase(),rs=list.filter(x=>((x.code||"")+" "+x.name).toLowerCase().includes(t));
+  const box=el("div",{className:"card"},el("h3",{textContent:rs.length+" course(s) in this group"}));
+  if(!rs.length)box.append(el("div",{textContent:"No courses yet. Students will see that courses are not available for this group.",style:"color:var(--mute)"}));
+  rs.forEach(x=>{const ci=el("input",{type:"text",value:x.code||"",maxLength:20,style:"max-width:120px"}),ni=el("input",{type:"text",value:x.name,maxLength:150});
+   const ss=el("select");ss.append(new Option("No semester",""),new Option("Semester 1","1"),new Option("Semester 2","2"));ss.value=x.semester?String(x.semester):"";
+   const sv=el("button",{className:"b g",textContent:"Save"});
+   sv.onclick=async()=>{const nameCh=ni.value.trim()!==x.name;
+    if(nameCh&&!confirm("Changing the course NAME changes it in EVERY batch that uses it. Continue?"))return;
+    let e1=null;if(nameCh)e1=(await db.from("courses").update({name:ni.value.trim()}).eq("id",x.course_id)).error;
+    const e2=(await db.from("course_assignments").update({semester:ss.value?+ss.value:null,code:ci.value.trim().toUpperCase()||null}).eq("id",x.id)).error;
+    note(m,(e1||e2)?"Could not save (duplicate name or code, or permission).":"Saved.",!(e1||e2));if(!(e1||e2))load()};
+   const tg=el("button",{className:"b g",textContent:x.is_active?"Deactivate":"Activate"});
+   tg.onclick=async()=>{if(!confirm((x.is_active?"Deactivate ":"Activate ")+x.name+" for this group? Old complaints are kept."))return;
+    const {error}=await db.from("course_assignments").update({is_active:!x.is_active}).eq("id",x.id);note(m,error?"Permission denied.":"Saved.",!error);if(!error)load()};
+   const rm=el("button",{className:"b g",textContent:"Remove",style:"color:var(--bad);border-color:var(--bad)"});
+   rm.onclick=async()=>{if(!confirm("Remove "+x.name+" from this group? Old complaints are kept and the course record is not deleted."))return;
+    const {error}=await db.from("course_assignments").delete().eq("id",x.id);note(m,error?"Permission denied.":"Removed from this group.",!error);if(!error)load()};
+   box.append(el("div",{className:"arow"+(x.is_active?"":" off")},ci,ni,ss,sv,tg,rm))});
+  body.append(box)};
+ const listVia=async()=>{const args=Object.assign({p_year:+sy.value,p_programme:sp.value,p_intake:si.value,p_level:+sl.value},st.value!=="Regular"?{p_type:st.value}:{});
+  const r=await db.rpc("admin_list_assignments",args);if(!r.error)return r;
+  // fallback: read the tables directly (administrators are allowed to), so the list still shows
+  const q=wt=>{let x=db.from("course_assignments").select("id,semester,is_active,code,level,courses(id,name,code,is_active),admission_batches!inner(admission_year,programme,intake,programme_type)").eq("level",+sl.value).eq("admission_batches.admission_year",+sy.value).eq("admission_batches.programme",sp.value).eq("admission_batches.intake",si.value);if(wt)x=x.eq("admission_batches.programme_type",st.value);return x};
+  let f=await q(true);if(f.error)f=await q(false);if(f.error)return r;
+  const rows=(f.data||[]).map(x=>{const c=(Array.isArray(x.courses)?x.courses[0]:x.courses)||{};return{id:x.id,course_id:c.id,code:x.code||c.code||"",name:c.name||"",semester:x.semester,is_active:x.is_active,course_active:c.is_active}});
+  rows.sort((a,b)=>(a.semester||9)-(b.semester||9)||String(a.code).localeCompare(String(b.code))||String(a.name).localeCompare(String(b.name)));return{data:rows,error:null}};
+ const load=async()=>{if(!st.value){list=[];draw();return}const r=await listVia();
+  if(r.error){note(m,"Could not load courses: "+(r.error.message||"unknown error")+(r.error.code?" ("+r.error.code+")":"")+". Run FIX_COURSE_LIST.sql in Supabase.");return}
+  list=r.data||[];draw()};
+ [sy,sp,st,si,sl].forEach(x=>x.onchange=load);q.oninput=draw;
+ const qm=el("div"),qbox=el("div",{className:"f"});
+ const runPreset=async(pr,btn)=>{if(!confirm("Add all "+pr.rows.length+" courses to the "+pr.year+" "+pr.programme+" "+pr.intake+" Intake (Regular)? Courses already there are skipped."))return;
+  btn.disabled=true;let added=0,skipped=0,failed=0,firstErr="";
+  for(let i=0;i<pr.rows.length;i++){const [lv,cd,nm0]=pr.rows[i];note(qm,"Working... "+(i+1)+" of "+pr.rows.length,true);
+   const call=code=>db.rpc("admin_assign_course",{p_code:code,p_name:nm0,p_year:pr.year,p_programme:pr.programme,p_intake:pr.intake,p_level:lv,p_semester:null,p_active:true});
+   let r=await call(cd);if(!r.error&&r.data&&r.data.status!=="ok")r=await call("");
+   if(r.error){failed++;if(!firstErr)firstErr=r.error.message}else if(r.data.status==="ok")added++;else skipped++}
+  btn.disabled=false;note(qm,"Finished: "+added+" added, "+skipped+" already there, "+failed+" failed."+(firstErr?" Reason: "+firstErr:""),!failed);await lookups();load()};
+ PRESETS.forEach(pr=>{const bt=el("button",{className:"b",textContent:"Load "+pr.label});bt.onclick=()=>runPreset(pr,bt);qbox.append(bt)});
+ v.replaceChildren(el("div",{className:"card"},el("h3",{textContent:"Courses by year batch, programme, programme type, intake and level"}),el("div",{className:"f"},sy,sp,st,si,sl),q,m),el("div",{className:"card"},el("h3",{textContent:"Quick load"}),el("div",{textContent:"Loads the course lists you have sent, in one click. Courses already there are skipped.",style:"color:var(--mute);margin-bottom:8px"}),qbox,qm),body);fillTypes().then(async()=>{try{const d=await db.from("course_assignments").select("level,admission_batches(*)").order("created_at",{ascending:false}).limit(1);
+   const r=d&&d.data&&d.data[0];let b=r&&r.admission_batches;if(Array.isArray(b))b=b[0];
+   if(b&&b.admission_year){sy.value=String(b.admission_year);sp.value=b.programme;if(ptypes.includes(b.programme_type||"Regular"))st.value=b.programme_type||"Regular";si.value=b.intake;sl.value=String(r.level)}}catch(e){}}).then(load)}
+const validImg=u=>typeof u==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u);
+let slideT;function setSlides(list){const box=$("bgimgs");box.replaceChildren();clearInterval(slideT);document.body.classList.toggle("has-img",list.length>0);
+ list.forEach((u,i)=>{const d=el("div",{className:"sl"+(i===0?" on":"")});d.style.backgroundImage='url("'+u+'")';box.append(d)});
+ if(list.length>1){let k=0;slideT=setInterval(()=>{const ss=box.children;ss[k].classList.remove("on");k=(k+1)%ss.length;ss[k].classList.add("on")},7000)}}
+function compressImage(file,maxBytes,maxDim){return new Promise((res,rej)=>{if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>12*1048576)return rej(new Error("type"));
+ const fr=new FileReader();fr.onerror=()=>rej(new Error("read"));fr.onload=()=>{const img=new Image();img.onerror=()=>rej(new Error("bad"));img.onload=()=>{
+  let W=img.width,H=img.height;const sc=Math.min(1,maxDim/Math.max(W,H));W=Math.round(W*sc);H=Math.round(H*sc);const c=document.createElement("canvas");let q=.85,out="";
+  for(let i=0;i<14;i++){c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);out=c.toDataURL("image/jpeg",q);if(out.length*.75<=maxBytes)break;if(q>.45)q-=.1;else{W=Math.round(W*.8);H=Math.round(H*.8)}}
+  out.length*.75<=maxBytes?res(out):rej(new Error("big"))};img.src=fr.result};fr.readAsDataURL(file)})}
+function shrinkDataUrl(url,maxBytes,maxDim){return new Promise(res=>{const img=new Image();img.onerror=()=>res(null);img.onload=()=>{let W=img.width,H=img.height;const sc=Math.min(1,maxDim/Math.max(W,H));W=Math.round(W*sc);H=Math.round(H*sc);
+  const c=document.createElement("canvas");let q=.8,out="";for(let i=0;i<14;i++){c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);out=c.toDataURL("image/jpeg",q);if(out.length*.75<=maxBytes)break;if(q>.4)q-=.1;else{W=Math.round(W*.8);H=Math.round(H*.8)}}
+  res(out.length*.75<=maxBytes?out:null)};img.src=url})}
+function shrinkBtn(msg,reload){const b=el("button",{className:"b g",textContent:"Shrink saved pictures"});
+ b.onclick=async()=>{b.disabled=true;note(msg,"Shrinking pictures... please wait.",true);let n=0,saved=0;
+  try{const keys=["hero_image","bg_image_1","bg_image_2","bg_image_3","bg_image_4","bg_image_5","bg_image_6"];const {data:ss}=await db.from("site_settings").select("key,value").in("key",keys);
+   for(const r of ss||[]){if(!validImg(r.value)||r.value.length*.75<=110000)continue;const o=await shrinkDataUrl(r.value,100000,1280);
+    if(o&&o.length<r.value.length){const {error}=await db.from("site_settings").upsert([{key:r.key,value:o,is_public:true,updated_by:me.id}]);if(!error){n++;saved+=r.value.length-o.length}}}
+   const {data:tm}=await db.from("team_members").select("id,photo");
+   for(const r of tm||[]){if(!r.photo||r.photo.length*.75<=60000)continue;const o=await shrinkDataUrl(r.photo,45000,480);
+    if(o&&o.length<r.photo.length){const {error}=await db.from("team_members").update({photo:o}).eq("id",r.id);if(!error){n++;saved+=r.photo.length-o.length}}}
+   note(msg,"Shrunk "+n+" picture(s), freed about "+Math.round(saved/1024*0.75)+" KB. The site now loads faster.",true)}catch(e){note(msg,"Could not shrink the pictures.")}
+  b.disabled=false;reload()};return b}
+function alertCard(){const box=el("div"),msg=el("div"),card=el("div",{className:"card"},el("h3",{textContent:"E-mail alerts for new reports"}),box,msg);
+ const load=async()=>{const {data,error}=await db.rpc("admin_get_alert_config");
+  if(error||!data||data.status!=="ok"){box.replaceChildren(el("div",{textContent:"Not available yet. Run ALERTS_AND_SPACE.sql in Supabase.",style:"color:var(--mute)"}));return}
+  const fld=(t,node)=>[el("div",{textContent:t,style:"font-weight:600;margin-top:6px"}),node];
+  const on=el("input",{type:"checkbox",checked:!!data.enabled,style:"width:auto"});
+  const prov=el("select",{style:"width:100%;margin:4px 0 8px"});[["brevo","Brevo (free, 300 e-mails a day, easiest)"],["resend","Resend (needs your own verified domain)"]].forEach(([v,t])=>prov.append(new Option(t,v)));prov.value=data.provider||"brevo";
+  const mk=(v,ph,type)=>el("input",{type:type||"text",value:v||"",placeholder:ph||"",maxLength:400,autocomplete:"off",style:"width:100%;margin:4px 0 8px"});
+  const from=mk(data.from,"alerts@yourmail.com (must be approved in the e-mail service)"),to=mk(data.emails,"admin1@mail.com, admin2@mail.com (empty = every admin account)"),key=mk("",data.has_key?"Key saved. Leave empty to keep it.":"Paste the service API key here","password");
+  const save=el("button",{className:"b",textContent:"Save"}),test=el("button",{className:"b g",textContent:"Send a test e-mail"}),now=el("button",{className:"b g",textContent:"Send pending alerts now"});
+  save.onclick=async()=>{const {data:d,error:e}=await db.rpc("admin_set_alert_config",{p_enabled:on.checked,p_provider:prov.value,p_from:from.value,p_emails:to.value,p_site_url:location.origin+location.pathname,p_api_key:key.value||null});
+   const bad=e||(d&&d.status==="error");note(msg,bad?((d&&d.message)||(e&&e.message)||"Could not save."):"Saved.",!bad);if(!bad)load()};
+  test.onclick=async()=>{note(msg,"Sending test...",true);const {data:d,error:e}=await db.rpc("admin_send_test_alert");
+   if(e||!d||d.status!=="ok"){note(msg,(d&&d.message)||(e&&e.message)||"Could not send.");return}
+   setTimeout(async()=>{const {data:r}=await db.rpc("admin_alert_last_result");const ok=r&&r.status_code>=200&&r.status_code<300;
+    note(msg,ok?"The e-mail service accepted the test. Check the inbox (and the spam folder).":"The e-mail service answered: "+((r&&(r.status_code||r.error))||"no answer yet")+" "+((r&&r.content)||""),!!ok)},4500)};
+  now.onclick=async()=>{const {data:d}=await db.rpc("admin_alert_send_now");note(msg,d&&d.status==="ok"?"Sent.":"Result: "+((d&&(d.status||d.message))||"no answer"),!!(d&&d.status==="ok"))};
+  box.replaceChildren(el("label",{style:"display:flex;gap:8px;align-items:center;font-weight:700"},on,"Send an e-mail when a new report is submitted"),...fld("E-mail service",prov),...fld("Sender address",from),...fld("Send alerts to",to),...fld("API key",key),
+   el("div",{className:"arow"},save,test,now),el("div",{textContent:"No student names or phone numbers are put in the e-mail. Alerts are grouped: at most one e-mail every 2 minutes."+(data.cron?"":" (Turn on pg_cron in Supabase for guaranteed grouping.)"),style:"color:var(--mute);font-size:.85rem;margin-top:6px"}))};
+ load();return card}
+function adminsCard(){const list=el("div"),msg=el("div"),card=el("div",{className:"card"},el("h3",{textContent:"Administrators"}),el("div",{textContent:"Step 1: create the person in Supabase > Authentication > Users > Add user (tick Auto Confirm User). Step 2: type their name and the same email here. They sign in from the Staff link and set up Google Authenticator the first time.",style:"color:var(--mute);margin-bottom:8px"}),list,msg);
+ const load=async()=>{const {data,error}=await db.rpc("admin_list_admins");
+  if(error||!data){list.replaceChildren(el("div",{textContent:"Not available yet. Run add-more-admins.sql in Supabase.",style:"color:var(--mute)"}));return}
+  list.replaceChildren(...data.map(a=>{const mine=a.user_id===(me&&me.id),b=el("button",{className:"b g",textContent:a.is_active?"Deactivate":"Reactivate"});b.hidden=mine;
+   b.onclick=async()=>{if(a.is_active&&!confirm("Remove admin access for "+a.full_name+"?"))return;const {error}=await db.rpc("admin_set_admin_active",{p_user:a.user_id,p_active:!a.is_active});if(error)return note(msg,error.message);note(msg,"Saved.",true);load()};
+   return el("div",{className:"arow",style:"padding:8px 0;border-bottom:1px solid var(--line)"},el("div",{style:"flex:1"},el("b",{textContent:a.full_name+(mine?" (you)":"")}),el("div",{textContent:a.email+" - "+a.role+(a.is_active?"":" - inactive"),style:"color:var(--mute);font-size:.85rem"})),b)}))};
+ const nm=el("input",{type:"text",placeholder:"Full name",maxLength:100}),em=el("input",{type:"email",placeholder:"Email (same as in Supabase)",autocomplete:"off"}),
+  rl=el("select",{},...[["admin","Administrator"],["viewer","Viewer (read only)"],["super_admin","Super administrator"]].map(x=>el("option",{value:x[0],textContent:x[1]}))),ad=el("button",{className:"b",textContent:"Make admin"});
+ ad.onclick=async()=>{const n=nm.value.trim(),e=em.value.trim().toLowerCase();if(!n)return note(msg,"Enter the full name.");if(!/^\S+@\S+\.\S+$/.test(e))return note(msg,"Enter a valid email.");
+  ad.disabled=true;const {error}=await db.rpc("admin_add_admin",{p_email:e,p_name:n,p_role:rl.value});ad.disabled=false;if(error)return note(msg,error.message);
+  nm.value="";em.value="";note(msg,n+" is now an admin ("+rl.value+").",true);load()};
+ card.append(nm,em,rl,ad);load();return card}
+function dbCard(){const box=el("div"),msg=el("div"),card=el("div",{className:"card"},el("h3",{textContent:"Database space (free plan: 500 MB)"}),box,msg);
+ const load=async()=>{const {data,error}=await db.rpc("admin_db_usage");
+  if(error||!data||data.status!=="ok"){box.replaceChildren(el("div",{textContent:"Not available yet. Run PROGRAMME_TYPE_AND_SPACE.sql in Supabase.",style:"color:var(--mute)"}));return}
+  const used=data.db_bytes,lim=data.limit_bytes,pct=Math.min(100,Math.round(used/lim*100)),mb=n=>(n/1048576).toFixed(1)+" MB";
+  const bar=el("div",{style:"height:14px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0"},el("div",{style:"height:100%;width:"+pct+"%;background:"+(pct>=85?"var(--bad)":pct>=60?"#d97706":"var(--grn)")}));
+  const rows=el("div",{style:"font-size:.9rem;color:var(--mute)"});(data.tables||[]).slice(0,5).forEach(t=>rows.append(el("div",{textContent:t.name+": "+mb(t.bytes)})));
+  const btn=el("button",{className:"b g",textContent:"Clean up old data now"});
+  btn.onclick=async()=>{btn.disabled=true;const {data:r,error:e}=await db.rpc("admin_cleanup_now");btn.disabled=false;
+   note(msg,e||!r?"Could not clean up.":"Cleaned: "+r.attempts+" old rate-limit rows, "+r.sessions+" expired sessions, "+r.audit+" old audit entries, "+r.deleted+" old deleted-report copies.",!(e||!r));load()};
+  box.replaceChildren(el("div",{textContent:mb(used)+" used of "+mb(lim)+" ("+pct+"%)",style:"font-weight:700"}),bar,rows,
+   el("div",{textContent:"Automatic nightly cleanup: "+(data.auto_cleanup?"ON":"OFF (turn on pg_cron in Supabase > Database > Extensions, then rerun the SQL)"),style:"margin:8px 0"}),el("div",{className:"arow"},btn,shrinkBtn(msg,load)))};
+ load();return card}
+function bgCard(s){const keys=[1,2,3,4,5,6].map(i=>"bg_image_"+i),cur={},msg=el("div"),grid=el("div",{className:"f"});
+ keys.forEach(k=>{const r=(s||[]).find(x=>x.key===k);cur[k]=r&&typeof r.value==="string"?r.value:""});
+ const refresh=()=>setSlides(keys.map(k=>cur[k]).filter(validImg));
+ const save=async(k,v)=>{const {error}=await db.from("site_settings").upsert([{key:k,value:v,is_public:true,updated_by:me.id}]);if(error){note(msg,"Only the super administrator can change the pictures.");return false}cur[k]=v;refresh();return true};
+ const draw=()=>{grid.replaceChildren();keys.forEach((k,i)=>{const v=cur[k],th=el("div",{style:"flex:1 1 150px;text-align:center"});
+  th.append(v?el("img",{src:v,alt:"",style:"width:100%;height:90px;object-fit:cover;border-radius:8px"}):el("div",{textContent:"Empty slot "+(i+1),style:"height:90px;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--mute)"}));
+  const fi=el("input",{type:"file",accept:"image/jpeg,image/png,image/webp",style:"margin-top:6px"});
+  fi.onchange=async()=>{const f=fi.files[0];if(!f)return;try{note(msg,"Preparing picture...",true);const d=await compressImage(f,100000,1280);if(await save(k,d)){note(msg,"Picture "+(i+1)+" saved. It now shows on the whole website.",true);draw()}}catch(e){note(msg,"Could not use that picture. Please choose a JPG, PNG or WebP.")}};
+  th.append(fi);if(v){const rm=el("button",{className:"b g",textContent:"Remove",style:"margin-top:6px"});rm.onclick=async()=>{if(await save(k,"")){note(msg,"Picture removed.",true);draw()}};th.append(rm)}
+  grid.append(th)})};
+ draw();
+ return el("div",{className:"card"},el("h3",{textContent:"Background pictures (slideshow behind the whole website)"}),el("div",{textContent:"Upload up to 6 pictures, for example nurses at work in the ICU. They fill the whole page behind everything, public site and admin pages, and flip by themselves. Large pictures are shrunk to about 200 KB automatically.",style:"color:var(--mute);margin-bottom:8px"}),grid,msg)}
+function qrCard(){const c=el("div",{className:"card"},el("h3",{textContent:"QR code for this website"}));const url=location.href.split("#")[0];
+ if(typeof qrcode==="undefined"){c.append("The QR library did not load. Refresh and try again.");return c}
+ const q=qrcode(0,"M");q.addData(url);q.make();
+ c.append(el("div",{textContent:url}),el("img",{src:q.createDataURL(8,4),alt:"QR code",style:"width:220px;height:220px;image-rendering:pixelated;background:#fff;display:block;margin:10px 0"}),
+  el("a",{href:q.createDataURL(12,4),download:"examination-platform-qr.gif",textContent:"Download QR code",style:"color:var(--pri);font-weight:700"}),
+  el("div",{textContent:"Print it on notice boards. Students scan it to open this page.",style:"color:var(--mute);margin-top:6px"}));return c}
+function showAuthPop(){$("authPop").hidden=false;setTimeout(()=>$("popLogin").focus(),30)}
+function hideAuthPop(){$("authPop").hidden=true}
+function chooseAuth(mode){hideAuthPop();$("authBox").hidden=false;$(mode==="reg"?"aReg":"aLogin").click();regOpened=Date.now();setTimeout(()=>{const f=$(mode==="reg"?"rId":"lId");if(f)f.focus()},60)}
+$("liteBtn").onclick=()=>{const on=!document.body.classList.contains("lite");setLite(on,true);if(on)setSlides([]);else loadSlides()};
+$("popLogin").onclick=()=>chooseAuth("login");$("popReg").onclick=()=>chooseAuth("reg");
+$("popClose").onclick=()=>{hideAuthPop();goHome()};
+$("authPop").addEventListener("click",e=>{if(e.target===$("authPop")){hideAuthPop();goHome()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("authPop").hidden){hideAuthPop();goHome()}});
+async function loadSlides(){if(document.body.classList.contains("lite"))return;
+ try{const {data}=await db.from("site_settings").select("key,value").eq("is_public",true).or("key.like.bg_image_*,key.eq.hero_image");
+  const m={};(data||[]).forEach(r=>{m[r.key]=r.value});setSlides([m.hero_image,m.bg_image_1,m.bg_image_2,m.bg_image_3,m.bg_image_4,m.bg_image_5,m.bg_image_6].filter(validImg))}catch(e){}}
+async function openPortal(w){formOpened=Date.now();regOpened=Date.now();document.body.classList.add("inportal");$("home").hidden=true;$("portal").hidden=false;window.scrollTo(0,0);afterLogin=w==="mine"?"mine":"report";await restoreSession();ptab(w)}
+function goHome(){document.body.classList.remove("inportal");$("portal").hidden=true;$("home").hidden=false;window.scrollTo(0,0)}
+let idleT;const idleReset=()=>{clearTimeout(idleT);if(me)idleT=setTimeout(async()=>{await db.auth.signOut();location.reload()},15*60*1000)};
+["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,idleReset,{passive:true}));
+$("ctaLogin").onclick=e=>{e.preventDefault();openPortal("report")};
+$("ctaReport").onclick=e=>{e.preventDefault();openPortal("report")};
+$("ctaTrack").onclick=e=>{e.preventDefault();openPortal("track")};
+$("backHome").onclick=goHome;
+$("staffLink").onclick=async()=>{$("pub").hidden=true;$("adm").hidden=false;await boot();
+ if(!$("login").hidden&&!$("lm").textContent){const r=await db.from("site_settings").select("key").eq("is_public",true).limit(1);
+  note($("lm"),r.error?"Cannot reach the database ("+SUPABASE_URL.replace("https://","")+"): "+r.error.message+". Check that the Supabase project is not paused, and open "+SUPABASE_URL+"/rest/v1/ in a new tab as a test.":(DEMO?"Demo mode: type any email and any password to enter.":"Database connection OK. Enter your admin email and password."),!r.error)}};
+$("back").onclick=()=>{$("adm").hidden=true;$("pub").hidden=false};
+
+/* ---- Pay-to-reset password (Paystack) ---- */
+const payFn=async body=>{const {data,error}=await db.functions.invoke("rapid-worker",{body});if(!error)return data||{status:"error",message:"No response."};
+ try{const j=await error.context.json();if(j&&j.message)return j}catch(e){}
+ const c=error.context&&error.context.status;if(c)return{status:"error",message:"The payment service answered with error "+c+". Try again."};
+ try{await fetch(SUPABASE_URL+"/functions/v1/rapid-worker",{method:"GET",mode:"no-cors"})}catch(e){return{status:"error",message:"Your phone could not reach the server. Check your internet and try again."}}
+ return{status:"error",message:"SETUP PROBLEM: the server was reached but it refused the request. In Supabase open Edge Functions, then rapid-worker, then Details, and switch OFF 'Verify JWT'. Also check the function is named exactly rapid-worker and is Active."}};
+function payDialog(title,...kids){document.getElementById("payDlg")&&document.getElementById("payDlg").remove();
+ const close=el("button",{type:"button",className:"b g",textContent:"Close"}),ov=el("div",{id:"payDlg",style:"position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:60;padding:10px"},
+  el("div",{className:"card",style:"width:min(96vw,460px);max-height:92vh;overflow:auto"},el("h3",{textContent:title}),...kids,el("div",{className:"arow",style:"margin-top:10px"},close)));
+ close.onclick=()=>ov.remove();document.body.append(ov);return ov}
+const openPay=()=>{
+ const idI=el("input",{type:"text",maxLength:40,placeholder:"e.g. PUNS/23110032",autocomplete:"off",autocapitalize:"characters"}),m=el("div"),
+  go=el("button",{type:"button",className:"b",textContent:"Pay GHS 10 now"});
+ go.onclick=async()=>{if(!idI.value.trim())return note(m,"Enter your student ID.");
+  go.disabled=true;note(m,"Starting payment...",true);const r=await payFn({action:"init",index:idI.value.trim(),return_url:location.origin+location.pathname});
+  if(r.status==="ok"&&r.url){if(r.reference)rstSave(r.reference);location.href=r.url;return}go.disabled=false;note(m,r.message||"Could not start the payment.")};
+ payDialog("Fix my account online",el("div",{textContent:"Pay GHS 10 with Mobile Money (Telecel Cash, MTN, AirtelTigo). When the payment is confirmed you can set a new password, correct your admission year, and change your programme type (Regular, Assess or Top-Up). One payment covers all of them, but it can be used only once.",style:"color:var(--mute);margin-bottom:8px"}),"Student ID (must match your account)",idI,m,el("div",{className:"arow"},go))};
+const rstSave=r=>{try{localStorage.setItem("rstRef",r)}catch(e){}},rstDrop=()=>{try{localStorage.removeItem("rstRef")}catch(e){}};
+function resumeReset(ref,pre){
+ const m=el("div"),box=el("div");payDialog("Payment received",box,m);if(pre)ref=pre.reference;
+ const showForm=r=>{
+  note(m,"Payment confirmed for "+r.index+". Change what you need, then press Save.",true);
+  const pr=r.profile||{},p1=el("input",{type:"password",maxLength:72,autocomplete:"new-password",placeholder:"New password (leave empty to keep the old one)"}),p2=el("input",{type:"password",maxLength:72,autocomplete:"new-password",placeholder:"Type the new password again"}),
+   ys=el("select",{},new Option("Keep as it is",""),...[...Array(18)].map((_,i)=>new Option(2023+i,2023+i))),ts=el("select",{},new Option("Keep as it is",""),new Option("Regular","Regular"),new Option("Assess","Assess"),new Option("Top-Up","Top-Up")),
+   sv=el("button",{type:"button",className:"b",textContent:"Save my changes"});
+  if(pr.year)ys.value=String(pr.year);if(pr.type)ts.value=pr.type;
+  sv.onclick=async()=>{const pw=p1.value;if(pw||p2.value){if(pw!==p2.value)return note(m,"The two passwords do not match.");
+    if(pw.length<8||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw))return note(m,"Password must be 8 or more characters with letters and numbers.")}
+   if(!pw&&!ys.value&&!ts.value)return note(m,"Choose at least one thing to change.");
+   sv.disabled=true;const x=await payFn({action:"complete",reference:ref,token:r.token,password:pw,year:ys.value,type:ts.value});
+   if(x.status==="ok"){rstDrop();const rb=document.getElementById("payResumeBtn");rb&&rb.remove();box.replaceChildren(el("div",{textContent:"Done. Your changes are saved."+(pw?" Log in with your student ID and the new password.":" Log in as usual."),style:"font-weight:600"}));note(m,"")}
+   else{sv.disabled=false;note(m,x.message||"Could not save your changes.")}};
+  box.replaceChildren("New password (optional)",p1,p2,"Admission year",ys,"Programme type",ts,sv)};
+ const run=async n=>{note(m,"Checking your payment...",true);box.replaceChildren();
+  let r;try{r=await payFn({action:"verify",reference:ref})}catch(e){r={status:"error",message:"Could not check the payment: "+(e&&e.message||e)}}
+  if(r.status==="ok")return showForm(r);
+  if(r.status==="pending"&&n<12){note(m,"Waiting for your payment to be confirmed. If a prompt is on your phone, approve it.",true);setTimeout(()=>run(n+1),5000);return}
+  if(/already been used|not found/i.test(r.message||""))rstDrop();
+  const again=el("button",{type:"button",className:"b",textContent:"Check again"});again.onclick=()=>run(1);box.replaceChildren(again);note(m,r.message||"Payment not confirmed.")};
+ if(pre)showForm(pre);else run(0)}
+const openPaid=()=>{const idI=el("input",{type:"text",maxLength:40,placeholder:"e.g. PUNS/23110032",autocomplete:"off",autocapitalize:"characters"}),m=el("div"),go=el("button",{type:"button",className:"b",textContent:"Find my payment"});
+  go.onclick=async()=>{if(!idI.value.trim())return note(m,"Enter your student ID.");go.disabled=true;note(m,"Looking for your payment...",true);
+   const r=await payFn({action:"recover",index:idI.value.trim()});
+   if(r.status==="ok"){rstSave(r.reference);resumeReset(r.reference,r)}else{go.disabled=false;note(m,r.message||"No payment found.")}};
+  payDialog("I already paid",el("div",{textContent:"Enter the student ID you paid for. We will find your payment from the last 7 days and open your reset page.",style:"color:var(--mute);margin-bottom:8px"}),"Student ID",idI,m,el("div",{className:"arow"},go))};
+$("payResetBtn").onclick=()=>{const a=el("button",{type:"button",className:"b",textContent:"Pay GHS 10 to reset my password or edit my account",style:"width:100%;margin-bottom:8px"}),c=el("button",{type:"button",className:"b g",textContent:"I have paid already. Confirm my payment",style:"width:100%"});a.onclick=openPay;c.onclick=openPaid;
+ payDialog("Forgot password?",el("div",{textContent:"Each payment of GHS 10 works once. If you forget your password or need to edit your account again later, you pay again.",style:"color:var(--mute);margin-bottom:10px"}),a,c)};
+setTimeout(()=>{try{const q=new URLSearchParams(location.search);let ref=q.get("reference")||q.get("trxref");
+ if(ref&&/^RST-/.test(ref)){rstSave(ref);history.replaceState(null,"",location.pathname);resumeReset(ref);return}
+ }catch(e){const d=payDialog("Something went wrong",el("div",{textContent:"Could not continue: "+(e&&e.message||e)}))}},0);
+init().then(()=>{if(!SUPABASE_URL.startsWith("PASTE")){loadContacts()}});
+if(location.hash==="#admin")$("staffLink").click();
+// scroll reveal + background parallax (whole page)
+(function(){const sel="#home .card,#portal .card,#portal fieldset,.tm,.clist .ci";let io=null;
+ if("IntersectionObserver" in window)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+ const scan=()=>document.querySelectorAll(sel).forEach(e=>{if(e._rv)return;e._rv=1;if(io){e.classList.add("rv");io.observe(e)}});
+ let q=0;new MutationObserver(()=>{cancelAnimationFrame(q);q=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true});scan();
+ let t=0;addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(()=>{document.documentElement.style.setProperty("--sy",scrollY);t=0})},{passive:true})})();
+</script>
+</body></html>
